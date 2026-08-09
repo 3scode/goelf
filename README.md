@@ -37,7 +37,7 @@ Lihat `.agents/PROGRESS.md` — implementasi: T-01 ✅, T-02 ✅, T-03 ✅, T-04
 
 | Tanggal | Task | Perubahan |
 |---------|------|-----------|
-| 2026-08-09 | T-05 | Landing page di `src/app/(landing)/page.tsx` + `src/components/landing.tsx`: hero (UVP + mockup tracking), 3 fitur, cara pesan 4 langkah, section unduh APK customer/driver, FAQ accordion (details/summary), footer + WA admin; SEO meta + OG image (1200×630); `next/image` untuk hero (priority); aset APK/tombol WA sebagai konstanta `src/lib/constants.ts` |
+| 2026-08-09 | T-05 | Landing page — penyelarasan ulang dengan `design-references`: logo resmi `public/images/goelf_logo.png`, nav h-20 + CTA `primary-container`, hero tombol APK outline `border-primary-container`, fitur ikon bulat + titik live pulse, steps dengan garis penghubung, CTA banner `primary-container` + tombol WA `#25D366`, kartu unduh (customer solid / driver outline), sosial ikon footer |
 | 2026-08-09 | T-01 | Setup monorepo + tooling lint/format web (`apps/web` ESLint flat + Prettier), README root |
 | 2026-08-09 | T-02 | Database: `supabase/migrations/0001_init.sql` + `seed.sql` — schema, RLS, RPC `settle_booking` & `topup_driver`; `db reset` idempotent |
 | 2026-08-09 | T-03 | Design System Flutter M3 (customer & driver): `app_colors.dart`, `app_theme.dart` (token light/dark, Inter), `gf_widgets.dart` (GfButton/TextField/Chip/Card/Sheet/Skeleton/Badge), dark mode otomatis, 3 widget test per app |
