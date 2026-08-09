@@ -2,6 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { ThemeToggle } from "@/components/theme-toggle";
 import {
+  MdOutlineChat,
+  MdOutlineCheckCircle,
+  MdOutlineDownload,
+  MdOutlineExpandMore,
+  MdOutlineLocationOn,
+  MdOutlineMail,
+  MdOutlinePublic,
+  MdOutlineQrCodeScanner,
+  MdOutlineReceiptLong,
+  MdOutlineShare,
+} from "react-icons/md";
+import {
   APK_CUSTOMER,
   APK_DRIVER,
   APK_VERSION_CUSTOMER,
@@ -11,19 +23,19 @@ import {
 
 const FEATURES = [
   {
-    icon: <IconReceipt />,
+    icon: <MdOutlineReceiptLong className="size-5" />,
     title: "Harga Langsung Kelihatan",
     desc: "Rincian harga dan biaya transparan sejak awal. Tidak ada biaya tersembunyi.",
     live: false,
   },
   {
-    icon: <IconQr />,
+    icon: <MdOutlineQrCodeScanner className="size-5" />,
     title: "Bayar DP atau Lunas",
     desc: "Kemudahan pembayaran fleksibel dengan QRIS. Bisa pilih bayar DP dulu atau langsung lunas.",
     live: false,
   },
   {
-    icon: <IconPin />,
+    icon: <MdOutlineLocationOn className="size-5" />,
     title: "Pantau Posisi Armada",
     desc: "Lacak armada secara real-time via aplikasi. Memberikan kepastian posisi kendaraan Anda.",
     live: true,
@@ -123,14 +135,14 @@ function Hero() {
               href={APK_CUSTOMER}
               className="flex items-center gap-2 rounded-lg border border-primary-container px-6 py-3 text-lg font-medium text-primary transition-colors hover:bg-primary-container/10"
             >
-              <IconDownload />
+              <MdOutlineDownload className="size-5" />
               Unduh APK Customer
             </a>
             <a
               href={APK_DRIVER}
               className="flex items-center gap-2 rounded-lg border border-primary-container px-6 py-3 text-lg font-medium text-primary transition-colors hover:bg-primary-container/10"
             >
-              <IconDownload />
+              <MdOutlineDownload className="size-5" />
               Unduh APK Driver
             </a>
           </div>
@@ -215,7 +227,7 @@ function CtaBanner() {
           rel="noreferrer"
           className="flex items-center gap-2 rounded-full bg-[#25D366] px-6 py-3 text-lg font-medium text-white transition-colors hover:bg-[#128C7E]"
         >
-          <IconChat /> WhatsApp
+          <MdOutlineChat className="size-5" /> WhatsApp
         </a>
       </div>
     </section>
@@ -276,7 +288,7 @@ function AppCard({
       <ul className="flex flex-col gap-2">
         {points.map((p) => (
           <li key={p} className="flex items-center gap-2 text-base">
-            <IconCheck className="text-primary" /> {p}
+            <MdOutlineCheckCircle className="size-4 text-primary" /> {p}
           </li>
         ))}
       </ul>
@@ -290,7 +302,7 @@ function AppCard({
               : "flex items-center justify-center gap-2 rounded-lg border border-primary px-6 py-3 text-lg font-medium text-primary transition-colors hover:bg-primary/10"
           }
         >
-          <IconDownload /> Unduh APK
+          <MdOutlineDownload className="size-5" /> Unduh APK
         </a>
         <p className="mt-2 text-center text-sm italic text-muted">
           Install manual - izinkan sumber tidak dikenal
@@ -313,7 +325,7 @@ function Faq() {
           <details key={f.q} className="group rounded-lg border border-border bg-surface">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-lg font-bold [&::-webkit-details-marker]:hidden">
               {f.q}
-              <IconChevron className="shrink-0 text-primary transition-transform group-open:rotate-180" />
+              <MdOutlineExpandMore className="size-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
             </summary>
             <p className="px-6 pb-6 text-base text-muted">{f.a}</p>
           </details>
@@ -357,123 +369,24 @@ function Footer() {
             rel="noreferrer"
             className="flex items-center gap-2 text-base text-muted transition-colors hover:text-primary"
           >
-            <IconChat /> WhatsApp Admin
+            <MdOutlineChat className="size-5" /> WhatsApp Admin
           </a>
           <p className="flex items-center gap-2 text-base text-muted">
-            <IconPin /> Jl. Gatot Subroto No. 12, Indramayu
+            <MdOutlineLocationOn className="size-5" /> Jl. Gatot Subroto No. 12, Indramayu
           </p>
           <div className="mt-4 flex gap-6 text-muted">
             <span aria-hidden className="transition-colors hover:text-primary">
-              <IconGlobe />
+              <MdOutlinePublic className="size-5" />
             </span>
             <span aria-hidden className="transition-colors hover:text-primary">
-              <IconShare />
+              <MdOutlineShare className="size-5" />
             </span>
             <span aria-hidden className="transition-colors hover:text-primary">
-              <IconMail />
+              <MdOutlineMail className="size-5" />
             </span>
           </div>
         </div>
       </div>
     </footer>
-  );
-}
-
-/* ---------- ikon inline (material symbols outline) ---------- */
-
-type IconProps = { className?: string };
-const ic = "size-5";
-
-function IconDownload({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`${ic} ${className ?? ""}`}>
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="7 10 12 15 17 10" />
-      <line x1="12" y1="15" x2="12" y2="3" />
-    </svg>
-  );
-}
-
-function IconReceipt({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`${ic} ${className ?? ""}`}>
-      <path d="M4 2v20l2-1.5L8 22l2-1.5L12 22l2-1.5L16 22l2-1.5L20 22V2l-2 1.5L16 2l-2 1.5L12 2l-2 1.5L8 2 6 3.5 4 2z" />
-      <path d="M8 8h8M8 12h8M8 16h5" />
-    </svg>
-  );
-}
-
-function IconQr({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`${ic} ${className ?? ""}`}>
-      <rect x="3" y="3" width="7" height="7" rx="1" />
-      <rect x="14" y="3" width="7" height="7" rx="1" />
-      <rect x="3" y="14" width="7" height="7" rx="1" />
-      <path d="M14 14h3v3h-3zM20 14h1M14 20h1M18 18h3v3h-3z" />
-    </svg>
-  );
-}
-
-function IconPin({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`${ic} ${className ?? ""}`}>
-      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
-      <circle cx="12" cy="10" r="3" />
-    </svg>
-  );
-}
-
-function IconChat({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`${ic} ${className ?? ""}`}>
-      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-    </svg>
-  );
-}
-
-function IconCheck({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={`size-4 ${className ?? ""}`}>
-      <polyline points="20 6 9 17 4 12" />
-    </svg>
-  );
-}
-
-function IconChevron({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`${ic} ${className ?? ""}`}>
-      <polyline points="6 9 12 15 18 9" />
-    </svg>
-  );
-}
-
-function IconGlobe({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`${ic} ${className ?? ""}`}>
-      <circle cx="12" cy="12" r="10" />
-      <line x1="2" y1="12" x2="22" y2="12" />
-      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-    </svg>
-  );
-}
-
-function IconShare({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`${ic} ${className ?? ""}`}>
-      <circle cx="18" cy="5" r="3" />
-      <circle cx="6" cy="12" r="3" />
-      <circle cx="18" cy="19" r="3" />
-      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-    </svg>
-  );
-}
-
-function IconMail({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`${ic} ${className ?? ""}`}>
-      <rect x="2" y="4" width="20" height="16" rx="2" />
-      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-    </svg>
   );
 }
