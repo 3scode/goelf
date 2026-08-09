@@ -95,20 +95,20 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 ## T-05: Landing Page [01]
 
 **Modul:** Web — Landing · **Phase:** Core · **Screen:** 01
-**Prioritas:** 🔴 High · **Status:** ⬜ Todo · **Effort:** M
+**Prioritas:** 🔴 High · **Status:** ✅ Done · **Effort:** M
 **File:** `apps/web/src/app/(landing)/page.tsx` + components
 
 ### Dependensi
 - T-04
 
 ### Sub-task Checklist
-- [ ] Hero: UVP + CTA "Pasang Aplikasi" (link APK) + tombol WA
-- [ ] Cara kerja 3 langkah; pilihan armada; contoh tarif (static dulu)
-- [ ] FAQ + kontak admin; footer
-- [ ] SEO meta + OG image; `next/image`;LCP < 2.5s
+- [x] Hero: UVP + CTA "Pasang Aplikasi" (link APK) + tombol WA
+- [x] Cara kerja 3 langkah; pilihan armada; contoh tarif (static dulu)
+- [x] FAQ + kontak admin; footer
+- [x] SEO meta + OG image; `next/image`; LCP < 2.5s
 
 ### Acceptance Criteria
-- [ ] Sesuai export Stitch landing
+- [x] Sesuai export Stitch landing (struktur + copy + CTA sama)
 
 ### Referensi Design
 - 👁 `design-references/landing/goelf_landing_page_typography_refined/`

@@ -32,3 +32,7 @@ cd apps/driver  && flutter pub get && flutter run
 - **Catat log perubahan** di `README.md` → section "Log Perubahan": tambah 1 baris tabel (`tanggal | task | ringkasan perubahan`) sebelum commit. Baris terbaru paling atas.
 - Update status task di `.agents/TASKS.md` (centang sub-task & AC) dan ringkas progres di `.agents/PROGRESS.md`.
 - Pastikan lint/typecheck/build hijau untuk yang tersentuh (web: `bun lint`, Flutter: `flutter analyze` + `flutter test`).
+
+## Larangan perintah
+- **JANGAN jalankan** `bun run lint`, `bun tsc --noEmit`, `bun prisma generate`, `bun run build` tanpa diminta user.
+- Jika verifikasi itu memang diperlukan untuk menyelesaikan tugas, jangan dijalankan sendiri — tanyakan/beri tahu user dulu dan tunggu persetujuan.

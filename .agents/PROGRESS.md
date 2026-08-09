@@ -18,6 +18,7 @@
   - ⚠️ Catatan: port lokal digeser ke 40001-40009 (5432x dipakai proses lain di host). Dev: `bunx supabase start` biasa.
 - **T-03 ✅ Design System Flutter M3** — `lib/core/theme/{app_colors,app_theme}.dart` + `lib/core/widgets/gf_widgets.dart` (GfButton, GfTextField, GfChip, GfCard, GfSheet, GfSkeleton, GfBadge) di customer & driver; token light+dark persis DESIGN BAG 1; Inter via google_fonts; dark otomatis; `flutter analyze` clean + 3 test hijau di kedua app
 - **T-04 ✅ Design System Web (Tailwind 4)** — `src/app/globals.css` token CSS (light/dark via `.dark` + FOUC-proof script), `src/components/ui/` Button/Input/Textarea/Kit(Card/Badge/Table/Skeleton/Sheet), AdminShell (sidebar+topbar+dark toggle), font Inter; tanpa lib UI baru; lint+build green
+- **T-05 ✅ Landing Page [01]** — `src/app/(landing)/page.tsx` + `src/components/landing.tsx`: nav sticky, hero (UVP + mockup tracking via `next/image` priority), 3 fitur, cara pesan 4 langkah + CTA WA, section unduh APK (customer 1.0.4 / driver 1.0.2), FAQ accordion native `details/summary`, footer kontak; SEO meta + OG 1200×630; link APK/WA placeholder di `src/lib/constants.ts`; lint + build green
 
 ## Design Output Detail
 - **Design System:** Material You (M3) — seed emerald `#1B6A4A`, light+dark, Inter, radius 12-20
