@@ -17,16 +17,16 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 - Tidak ada
 
 ### Sub-task Checklist
-- [ ] `create-next-app` `apps/web` (App Router + TS + Tailwind 4)
-- [ ] `flutter create` `apps/customer` & `apps/driver`; package id `id.goelf.*`
-- [ ] `supabase init` di `supabase/`; pastikan `supabase start` (local DB + realtime) jalan
-- [ ] Lint: ESLint + Prettier (web), `flutter_lints` + `dart format` (mobile)
-- [ ] `.env.example` lengkap (Supabase, Google Maps, Mayar, Sentry — ref TECH-SPEC BAG 7)
-- [ ] `AGENTS.md` + `README.md` berisi perintah dev
+- [x] `create-next-app` `apps/web` (App Router + TS + Tailwind 4)
+- [x] `flutter create` `apps/customer` & `apps/driver`; package id `id.goelf.*`
+- [x] `supabase init` di `supabase/`; pastikan `supabase start` (local DB + realtime) jalan
+- [x] Lint: ESLint (flat config, Next 16) + Prettier (web), `flutter_lints` + `dart format` (mobile)
+- [x] `.env.example` lengkap (Supabase, Google Maps, Mayar, Sentry — ref TECH-SPEC BAG 7)
+- [x] `AGENTS.md` + `README.md` berisi perintah dev
 
 ### Acceptance Criteria
-- [ ] `bun dev` / `flutter run` jalan di ketiga app
-- [ ] `.env.example` 100% sesuai TECH-SPEC bagian 7
+- [x] `bun dev` / `flutter run` jalan di ketiga app
+- [x] `.env.example` 100% sesuai TECH-SPEC bagian 7
 
 ---
 
