@@ -10,7 +10,12 @@
 | Mini PRD | ✅ Done | `.agents/PRD.md` — 8 bagian, 19 user stories, 18 FR, 6 integration |
 | Design References | ✅ Done | `design-references/` — STITCH-PROMPT.txt + README (untuk ekspor Google Stitch) |
 | Tech Spec | ✅ Done | `.agents/TECH-SPEC.md` — Flutter 3.44 + Next.js 16.3, Supabase, 9 bagian |
-| Implementasi | ⏳ Pending | .agents/TASKS.md — 25 task (Foundation 4, Core 18, Testing 1, Infra 2) |
+| Implementasi | ⏳ In Progress | .agents/TASKS.md — 25 task (Foundation 4, Core 18, Testing 1, Infra 2) |
+
+## Status Implementasi
+- **T-01 ✅ Setup Monorepo & Foundation** — commit `c0cacea`
+- **T-02 ✅ Database Schema + RLS + Seed** — `supabase/migrations/0001_init.sql` + `seed.sql`; `db reset` green (idempotent); RPC `settle_booking`/`topup_driver` teruji via JWT claims (FORBIDDEN untuk driver lain & customer; unlock via topup)
+  - ⚠️ Catatan: port lokal digeser ke 40001-40009 (5432x dipakai proses lain di host). Dev: `bunx supabase start` biasa.
 
 ## Design Output Detail
 - **Design System:** Material You (M3) — seed emerald `#1B6A4A`, light+dark, Inter, radius 12-20

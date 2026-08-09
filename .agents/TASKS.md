@@ -9,7 +9,7 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 ## T-01: Setup Monorepo & Foundation
 
 **Modul:** Foundation · **Phase:** Foundation · **Related FR:** —
-**Prioritas:** 🔴 High · **Status:** ⬜ Todo · **Effort:** M
+**Prioritas:** 🔴 High · **Status:** ✅ Done · **Effort:** M
 **Tech:** Flutter 3.44 · Next.js 16.3 · Bun · Supabase
 **File:** `apps/{customer,driver,web}/`, `supabase/`, `.env.example`, `README.md`
 
@@ -33,22 +33,22 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 ## T-02: Database Schema + RLS + Seed
 
 **Modul:** Database · **Phase:** Foundation · **Screen:** N/A · **Related FR:** semua
-**Prioritas:** 🔴 High · **Status:** ⬜ Todo · **Effort:** L
+**Prioritas:** 🔴 High · **Status:** ✅ Done · **Effort:** L
 **File:** `supabase/migrations/0001_init.sql`, `supabase/seed.sql`
 
 ### Dependensi
 - T-01
 
 ### Sub-task Checklist
-- [ ] Tabel 12 entity (TECH-SPEC BAG 2): profiles, drivers, vehicles, bookings, booking_points, payments, receipts, quote_cache, tariff, deposit_logs, sos_events
-- [ ] Enum: role, booking status, payment method/status, package, deposit reason
-- [ ] PostGIS di booking_points
-- [ ] RLS: customer own · driver assigned-only · admin full (`profiles.role='admin'`)
-- [ ] RPC `settle_booking` atomic: completed + payment(cash) + deposit delta -fee + lock bila saldo ≤ -100.000
-- [ ] RPC `topup_driver` + `unlock_driver`
-- [ ] Index: bookings(user_id, created), (status, pickup_time), driver task; deposit_logs(driver_id)
-- [ ] Seed: 1 admin, 3 driver, 2 tarif (all-in/non), 3 booking demo
-- [ ] `supabase db reset` green + verifikasi RLS via SQL
+- [x] Tabel 12 entity (TECH-SPEC BAG 2): profiles, drivers, vehicles, bookings, booking_points, payments, receipts, quote_cache, tariff, deposit_logs, sos_events
+- [x] Enum: role, booking status, payment method/status, package, deposit reason
+- [x] PostGIS di booking_points
+- [x] RLS: customer own · driver assigned-only · admin full (`profiles.role='admin'`)
+- [x] RPC `settle_booking` atomic: completed + payment(cash) + deposit delta -fee + lock bila saldo ≤ -100.000
+- [x] RPC `topup_driver` (unlock via topup) + auto-lock trigger ≤ -100.000
+- [x] Index: bookings(user_id, created), (status, pickup_time), driver task; deposit_logs(driver_id)
+- [x] Seed: 1 admin, 3 driver, 2 tarif (all-in/non), 3 booking demo
+- [x] `supabase db reset` green + verifikasi RLS via SQL
 
 ### Acceptance Criteria
 - [ ] Reset idempotent; `settle_booking` berjalan atomic saat saldo minus
