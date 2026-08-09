@@ -27,3 +27,8 @@ cd apps/driver  && flutter pub get && flutter run
 - Version pin: Flutter 3.44.x · Next.js 16.x · supabase-js 2.112.x (cek TECH-SPEC)
 - 1 task = 1 commit: `T-XX: <judul>`
 - Status task dilacak di `.agents/TASKS.md`
+
+## Aturan sebelum commit
+- **Catat log perubahan** di `README.md` → section "Log Perubahan": tambah 1 baris tabel (`tanggal | task | ringkasan perubahan`) sebelum commit. Baris terbaru paling atas.
+- Update status task di `.agents/TASKS.md` (centang sub-task & AC) dan ringkas progres di `.agents/PROGRESS.md`.
+- Pastikan lint/typecheck/build hijau untuk yang tersentuh (web: `bun lint`, Flutter: `flutter analyze` + `flutter test`).
