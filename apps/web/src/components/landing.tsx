@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 import {
   APK_CUSTOMER,
   APK_DRIVER,
@@ -90,12 +91,15 @@ function Nav() {
             </a>
           ))}
         </nav>
-        <a
-          href="#download"
-          className="rounded-lg bg-primary-container px-6 py-3 text-lg font-medium text-foreground transition-transform duration-300 hover:scale-95"
-        >
-          Unduh APK
-        </a>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <a
+            href="#download"
+            className="rounded-lg bg-primary-container px-6 py-3 text-lg font-medium text-foreground transition-transform duration-300 hover:scale-95"
+          >
+            Unduh APK
+          </a>
+        </div>
       </div>
     </header>
   );
