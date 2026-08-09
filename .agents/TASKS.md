@@ -56,23 +56,21 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 
 ---
 
-## T-03: Design System Flutter (M3)
-
 **Modul:** Design System · **Phase:** Foundation · **Screen:** N/A
-**Prioritas:** 🔴 High · **Status:** ⬜ Todo · **Effort:** S
-**File:** `apps/{customer,driver}/lib/core/theme/*.dart`
+**Prioritas:** 🔴 High · **Status:** ✅ Done · **Effort:** S
+**File:** `apps/{customer,driver}/lib/core/theme/*.dart`, `lib/core/widgets/gf_widgets.dart`
 
 ### Dependensi
 - T-01
 
 ### Sub-task Checklist
-- [ ] `ThemeData` ColorScheme.fromSeed `#1B6A4A`, 12 token light + 12 dark (DESIGN BAG 1)
-- [ ] Typography Inter + spacing/radius token
-- [ ] Komponen dasar: GfButton, GfTextField, GfChip, GfCard, GfSheet, GfSkeleton, GfBadge
-- [ ] Dark mode otomatis
+- [x] `ThemeData` ColorScheme.fromSeed `#1B6A4A`, 12 token light + 12 dark (DESIGN BAG 1)
+- [x] Typography Inter + spacing/radius token
+- [x] Komponen dasar: GfButton, GfTextField, GfChip, GfCard, GfSheet, GfSkeleton, GfBadge
+- [x] Dark mode otomatis (ThemeMode.system)
 
 ### Acceptance Criteria
-- [ ] Warna & radius sama persis token DESIGN BAG 1
+- [x] Warna & radius sama persis token DESIGN BAG 1 (unit-tested)
 
 ---
 
