@@ -83,12 +83,12 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 - T-01
 
 ### Sub-task Checklist
-- [ ] CSS variables token M3 (primary/on-surface/surface/dll)
-- [ ] Button, Input, Card, Table, Badge, Skeleton, Sheet/Modal (tanpa lib UI baru)
-- [ ] Layout admin: sidebar + topbar; dark toggle
+- [x] CSS variables token M3 (primary/on-surface/surface/dll)
+- [x] Button, Input, Card, Table, Badge, Skeleton, Sheet/Modal (tanpa lib UI baru)
+- [x] Layout admin: sidebar + topbar; dark toggle
 
 ### Acceptance Criteria
-- [ ] Komponen pakai token CSS; render seperti export Stitch
+- [x] Komponen pakai token CSS; render seperti export Stitch (verifikasi build+SSR)
 
 ---
 

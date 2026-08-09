@@ -17,6 +17,7 @@
 - **T-02 ✅ Database Schema + RLS + Seed** — `supabase/migrations/0001_init.sql` + `seed.sql`; `db reset` green (idempotent); RPC `settle_booking`/`topup_driver` teruji via JWT claims (FORBIDDEN untuk driver lain & customer; unlock via topup)
   - ⚠️ Catatan: port lokal digeser ke 40001-40009 (5432x dipakai proses lain di host). Dev: `bunx supabase start` biasa.
 - **T-03 ✅ Design System Flutter M3** — `lib/core/theme/{app_colors,app_theme}.dart` + `lib/core/widgets/gf_widgets.dart` (GfButton, GfTextField, GfChip, GfCard, GfSheet, GfSkeleton, GfBadge) di customer & driver; token light+dark persis DESIGN BAG 1; Inter via google_fonts; dark otomatis; `flutter analyze` clean + 3 test hijau di kedua app
+- **T-04 ✅ Design System Web (Tailwind 4)** — `src/app/globals.css` token CSS (light/dark via `.dark` + FOUC-proof script), `src/components/ui/` Button/Input/Textarea/Kit(Card/Badge/Table/Skeleton/Sheet), AdminShell (sidebar+topbar+dark toggle), font Inter; tanpa lib UI baru; lint+build green
 
 ## Design Output Detail
 - **Design System:** Material You (M3) — seed emerald `#1B6A4A`, light+dark, Inter, radius 12-20

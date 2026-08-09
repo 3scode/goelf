@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tokens GoElf — DESIGN.md BAG 1 (light/dark), dipakai lewat kelas Tailwind */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --gf-primary: #1b6a4a;
+  --gf-primary-hover: #155531;
+  --gf-primary-on: #ffffff;
+  --gf-primary-container: #c9ebcf;
+  --gf-secondary: #395e72;
+  --gf-surface: #ffffff;
+  --gf-background: #f7f8f5;
+  --gf-foreground: #1b1f1c;
+  --gf-muted: #5d605e;
+  --gf-error: #ba1a1a;
+  --gf-warning: #e5a200;
+  --gf-success: #1b6a4a;
+  --gf-border: #dbe0dc;
+}
+
+.dark {
+  --gf-primary: #9be3b7;
+  --gf-primary-hover: #b4f0cc;
+  --gf-primary-on: #00210d;
+  --gf-primary-container: #16613c;
+  --gf-secondary: #afc8dd;
+  --gf-surface: #22342a;
+  --gf-background: #141c17;
+  --gf-foreground: #dde4df;
+  --gf-muted: #9aa5a1;
+  --gf-error: #ff9b8f;
+  --gf-warning: #ffc94d;
+  --gf-success: #9be3b7;
+  --gf-border: #3a4a41;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--gf-primary);
+  --color-primary-hover: var(--gf-primary-hover);
+  --color-primary-on: var(--gf-primary-on);
+  --color-primary-container: var(--gf-primary-container);
+  --color-secondary: var(--gf-secondary);
+  --color-surface: var(--gf-surface);
+  --color-background: var(--gf-background);
+  --color-foreground: var(--gf-foreground);
+  --color-muted: var(--gf-muted);
+  --color-error: var(--gf-error);
+  --color-warning: var(--gf-warning);
+  --color-success: var(--gf-success);
+  --color-border: var(--gf-border);
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 20px;
+  --radius-full: 999px;
+  --shadow-e1: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-e3: 0 4px 8px rgb(0 0 0 / 0.08);
+  --shadow-e5: 0 8px 16px rgb(0 0 0 / 0.1);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--gf-background);
+  color: var(--gf-foreground);
+  font-family: var(--font-sans);
 }
