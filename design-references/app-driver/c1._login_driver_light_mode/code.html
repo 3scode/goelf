@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GoElf Driver - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#244a64",
+                      "surface-container-highest": "#e0e3df",
+                      "on-tertiary-fixed-variant": "#743233",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#b9dffd",
+                      "primary-fixed": "#a6f3ca",
+                      "on-surface": "#181d1a",
+                      "surface-container": "#ecefea",
+                      "surface-bright": "#f7faf5",
+                      "background": "#f7faf5",
+                      "surface-container-high": "#e6e9e4",
+                      "secondary": "#3d627c",
+                      "tertiary-container": "#904848",
+                      "tertiary-fixed": "#ffdad8",
+                      "on-secondary-container": "#3e637d",
+                      "primary-fixed-dim": "#8bd6af",
+                      "surface-dim": "#d8dbd6",
+                      "tertiary": "#733132",
+                      "surface-tint": "#1c6b4b",
+                      "primary-container": "#1b6a4a",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb3b1",
+                      "on-primary-fixed-variant": "#005236",
+                      "inverse-primary": "#8bd6af",
+                      "outline": "#6f7a72",
+                      "on-tertiary-container": "#ffcbc9",
+                      "inverse-surface": "#2d312e",
+                      "primary": "#005135",
+                      "inverse-on-surface": "#eef2ed",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#9be7bf",
+                      "surface": "#f7faf5",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#3f4943",
+                      "surface-container-low": "#f1f4ef",
+                      "on-background": "#181d1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#bfc9c1",
+                      "secondary-fixed-dim": "#a6cbe9",
+                      "surface-variant": "#e0e3df",
+                      "secondary-fixed": "#c9e6ff",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#002113",
+                      "on-tertiary-fixed": "#3c070b",
+                      "on-secondary-fixed": "#001e2f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "base": "8px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "margin-desktop": "24px",
+                      "gutter": "16px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "currency-display": ["Inter"],
+                      "h3": ["Inter"],
+                      "caption": ["Inter"],
+                      "h1-mobile": ["Inter"],
+                      "h2": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body": ["Inter"],
+                      "h1": ["Inter"]
+              },
+              "fontSize": {
+                      "currency-display": ["22px", {"lineHeight": "28px", "fontWeight": "800"}],
+                      "h3": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "h2": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "body": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "h1": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        .logo-pulse {
+            animation: pulse-gentle 3s infinite;
+        }
+        @keyframes pulse-gentle {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .input-focus-ring:focus-within {
+            border-color: #005135; /* primary */
+            box-shadow: 0 0 0 2px rgba(0, 81, 53, 0.2);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface min-h-screen flex flex-col justify-center items-center p-margin-mobile md:p-margin-desktop antialiased font-body">
+<main class="w-full max-w-md bg-surface-container-lowest rounded-xl p-md md:p-lg flex flex-col gap-lg relative">
+<!-- Logo Section -->
+<div class="flex flex-col items-center justify-center gap-base mb-xl">
+<div class="w-20 h-20 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-md border border-outline-variant logo-pulse"><img alt="GoElf Logo" class="w-full h-full rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhjbTzoe575V5E466eSmZXtlU5WzKBQ_e_BNaKZq4k4OTa0HjEY9WPXDBPOv_iUBmmEpVpO1gwhm7kZDSMuh9kIIdVsGYJ53yYwCW-gugApJm9T5PJeiFWENz5bZmwFrTo2gBSmvwZb033fhYjTem9px3yqKJZXZQ4tBcLdJL93I1oI9p_DecL8oHnnB9Pbk5M_9LPAYGHJ9385Bj5dBvvLCXR979fyIlKahijCXtcIc4A7F_pMXo2iCHFiRbQVb7cCA"></div>
+
+</div>
+<!-- Form Section -->
+<form class="flex flex-col gap-md" onsubmit="event.preventDefault();">
+<!-- Phone Number Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="phone">Nomor Handphone</label>
+<div class="relative flex items-center bg-surface text-on-surface rounded-lg border border-outline overflow-hidden input-focus-ring transition-all duration-200">
+<div class="flex items-center pl-sm pr-xs py-3 border-r border-outline bg-surface-container-low h-full">
+<span class="font-body text-body text-on-surface-variant">+62</span>
+</div>
+<input class="w-full bg-transparent border-none py-3 px-sm font-body text-body text-on-surface focus:ring-0 placeholder:text-outline" id="phone" placeholder="812 3456 7890" required="" type="tel">
+</div>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-lg text-label-lg text-on-surface-variant" for="password">Kata Sandi</label>
+<div class="relative flex items-center bg-surface text-on-surface rounded-lg border border-outline overflow-hidden input-focus-ring transition-all duration-200">
+<span class="material-symbols-outlined absolute left-sm text-on-surface-variant pointer-events-none">lock</span>
+<input class="w-full bg-transparent border-none py-3 pl-xl pr-sm font-body text-body text-on-surface focus:ring-0 placeholder:text-outline" id="password" placeholder="Masukkan kata sandi" required="" type="password">
+<button class="absolute right-sm text-on-surface-variant hover:text-on-surface transition-colors p-1" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="visibility-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-[56px] mt-md bg-primary text-on-primary rounded-full font-h3 text-h3 flex items-center justify-center gap-sm active:scale-[0.97] transition-transform duration-200 shadow-sm hover:shadow-md hover:opacity-90" type="submit">
+                Masuk
+                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</form>
+<!-- Hint Text -->
+<div class="mt-lg text-center">
+<p class="font-caption text-caption text-on-surface-variant flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[14px]">info</span>
+                Akun dibuat admin — hubungi admin jika ada kendala
+            </p>
+</div>
+</main>
+<script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const visibilityIcon = document.getElementById('visibility-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                visibilityIcon.textContent = 'visibility_off';
+            } else {
+                passwordInput.type = 'password';
+                visibilityIcon.textContent = 'visibility';
+            }
+        }
+    </script>
+
+
+</body></html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GoElf Admin - Tarif Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#005236",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "tertiary-fixed-dim": "#ffba31",
+                        "primary-fixed-dim": "#8bd6af",
+                        "surface-container": "#ecefe9",
+                        "outline-variant": "#bfc9c1",
+                        "error": "#ba1a1a",
+                        "on-background": "#191d1a",
+                        "tertiary": "#5e4000",
+                        "on-secondary-container": "#3e637d",
+                        "on-tertiary-container": "#ffcf80",
+                        "on-tertiary-fixed": "#271900",
+                        "secondary-container": "#b9dffd",
+                        "secondary": "#3d627c",
+                        "surface-dim": "#d8dbd6",
+                        "surface-container-highest": "#e0e3de",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#1c6b4b",
+                        "primary": "#005135",
+                        "on-secondary-fixed": "#001e2f",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7faf5",
+                        "inverse-surface": "#2d312e",
+                        "primary-container": "#1b6a4a",
+                        "tertiary-container": "#7c5600",
+                        "outline": "#6f7a72",
+                        "on-secondary-fixed-variant": "#244a64",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdeab",
+                        "on-primary-container": "#9be7bf",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#002113",
+                        "surface-bright": "#f7faf5",
+                        "background": "#f7faf5",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#a6f3ca",
+                        "inverse-on-surface": "#eff2ec",
+                        "surface-container-high": "#e6e9e4",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-surface": "#191d1a",
+                        "surface-variant": "#e0e3de",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f1f4ef",
+                        "on-surface-variant": "#3f4943",
+                        "secondary-fixed-dim": "#a6cbe9",
+                        "inverse-primary": "#8bd6af"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "48px",
+                        "margin-desktop": "32px",
+                        "md": "16px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "h1-mobile": ["Inter"],
+                        "body": ["Inter"],
+                        "caption": ["Inter"],
+                        "h1": ["Inter"],
+                        "h2": ["Inter"],
+                        "data-display": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "h1": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "h2": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "data-display": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "h3": ["18px", { "lineHeight": "24px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .input-float-label {
+            position: relative;
+        }
+        .input-float-label input:focus + label,
+        .input-float-label input:not(:placeholder-shown) + label {
+            transform: translateY(-50%) scale(0.85);
+            top: 0;
+            background-color: var(--color-surface-container-lowest);
+            padding: 0 4px;
+            color: var(--color-primary);
+        }
+        .input-float-label label {
+            position: absolute;
+            top: 50%;
+            left: 12px;
+            transform: translateY(-50%);
+            transition: all 0.2s ease;
+            pointer-events: none;
+            color: var(--color-on-surface-variant);
+            font-size: 16px;
+        }
+        .shimmer {
+            animation: shimmer 2s infinite linear;
+            background: linear-gradient(to right, var(--color-surface-container-high) 4%, var(--color-surface-container-highest) 25%, var(--color-surface-container-high) 36%);
+            background-size: 1000px 100%;
+        }
+        @keyframes shimmer {
+            0% { background-position: -1000px 0; }
+            100% { background-position: 1000px 0; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-low dark:bg-surface-container-lowest h-screen w-64 fixed left-0 top-0 border-r border-outline-variant dark:border-outline flex flex-col p-md z-50">
+<div class="mb-lg flex flex-col gap-sm"><div class="flex items-center gap-sm mb-2"><img src="https://lh3.googleusercontent.com/aida/AP1WRLvaPAuVpfrzA4dTrRMu9oAxRSVVp5FSImIEHrX-3VgWJrnjuHagAmzhxvgKBLXRzxbKlLP9TWkBmlmnK-xp2h_2ZdHTVzzPc4vgWEKyklmAbqACEVsgtYB8-pmc1gVMq5U10NkJlCfSJtn0XbAtBpnRjgrfHibe5PeyJ5XG7HQK-lo3YCxC8-WZN08vqbqapGtodKb21tRwWHKjjsmxuug18VpS0UcT0hWPnl-nx0rq9sLnU68MVO6BIReL" alt="GoElf Transportation Logo" class="h-12 w-auto object-contain rounded-md"></div><p class="font-caption text-caption text-on-surface-variant">Logistics Management</p></div>
+<div class="flex-1 flex flex-col gap-sm">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-colors rounded-lg active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="radar">radar</span>
+<span class="font-body text-body">Radar</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-colors rounded-lg active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="conveyor_belt">conveyor_belt</span>
+<span class="font-body text-body">Dispatcher</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-colors rounded-lg active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person_pin_circle">person_pin_circle</span>
+<span class="font-body text-body">Driver</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm bg-primary-container text-on-primary-container rounded-lg active:scale-95 duration-150 transition-transform" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body text-body">Tarif</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest dark:hover:bg-inverse-surface transition-colors rounded-lg active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-body text-body">Ledger</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-sm border-t border-outline-variant pt-md">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body text-body">Settings</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body text-body">Help</span>
+</a>
+<button class="mt-sm flex items-center justify-center gap-sm px-md py-sm border border-outline text-on-surface-variant rounded-lg hover:bg-surface-variant transition-colors active:scale-95">
+<span class="font-body text-body">Logout</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim h-16 sticky top-0 z-40 shadow-sm border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-margin-desktop">
+<div class="flex items-center gap-lg">
+<h2 class="font-h3 text-h3 font-bold text-primary dark:text-primary-fixed-dim">GoElf Transportation</h2>
+<nav class="hidden md:flex gap-md ml-lg">
+<a class="font-body text-body text-on-surface-variant hover:text-primary transition-colors py-4" href="#">Active</a>
+<a class="font-body text-body text-on-surface-variant hover:text-primary transition-colors py-4" href="#">Idle</a>
+<a class="font-body text-body text-on-surface-variant hover:text-primary transition-colors py-4" href="#">SOS</a>
+<a class="font-body text-body text-on-surface-variant hover:text-primary transition-colors py-4" href="#">Orders</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant hover:bg-surface-variant/50 dark:hover:bg-inverse-surface rounded-full p-2 active:scale-97 transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden ml-sm cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover" data-alt="A small, circular avatar portrait of an Asian professional logistics administrator in a crisp white shirt against a neutral grey background. The lighting is studio soft, producing a clean, trustworthy corporate look." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCr0AFpjrHoIWX0P4IKtdLnbyeuPPbZvkqBxqpKky8jbW8WH7VIZWDC6QjgKlQNFBLlagTX9CRjQdRqn3oPT-Teo5tUDPfH0YC6PLmD3p-U2VomcNA7CR49k5ueRR2R5HS3XIqQjXC5RMPzMBGy12WhKB_QmFD9PeeQRCGVnevtppcqj-F3HC8wJm9tcFAjc5j2HLv3fAONo_JcZxsGVhJTfYsL0D1WQ7HqT3FBqqHTOpNwaz0Ocq_Ng">
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 p-margin-desktop bg-surface-bright flex flex-col gap-lg max-w-7xl mx-auto w-full">
+<div class="flex justify-between items-end border-b border-outline-variant pb-sm">
+<div>
+<h1 class="font-h1 text-h1 text-on-background mb-xs">Tarif Manager</h1>
+<p class="font-body text-body text-on-surface-variant">Configure base rates and real-time calculation parameters.</p>
+</div>
+<div class="flex gap-sm">
+<button class="font-body text-body px-lg py-sm border border-primary text-primary rounded-lg hover:bg-primary-fixed hover:text-on-primary-fixed transition-colors active:scale-97">
+                        Simpan draf
+                    </button>
+<button class="font-body text-body px-lg py-sm bg-primary-container text-on-primary-container rounded-lg hover:bg-primary transition-colors active:scale-97 shadow-sm" id="publishBtn">
+                        Publish
+                    </button>
+</div>
+</div>
+<!-- Tab Navigation -->
+<div class="flex gap-md border-b border-outline-variant">
+<button class="font-h3 text-h3 text-primary font-bold border-b-2 border-primary pb-sm px-sm">Elf 19</button>
+<button class="font-h3 text-h3 text-on-surface-variant hover:text-primary transition-colors pb-sm px-sm">Elf 25</button>
+</div>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg mt-sm">
+<!-- Left Panel: Configuration Form -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant p-lg shadow-sm hover:shadow-md transition-shadow duration-300">
+<h3 class="font-h3 text-h3 text-on-background mb-lg flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="tune">tune</span>
+                        Parameter Perhitungan
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md mb-lg">
+<div class="input-float-label">
+<input class="w-full bg-transparent border-2 border-outline-variant rounded-lg p-sm pt-3 pb-3 text-on-background focus:border-primary focus:ring-0 transition-colors font-body text-body" id="baseRate" placeholder=" " type="text" value="Rp 500.000">
+<label class="font-body text-body" for="baseRate">Base Rate</label>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-primary text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<div class="input-float-label">
+<input class="w-full bg-transparent border-2 border-outline-variant rounded-lg p-sm pt-3 pb-3 text-on-background focus:border-primary focus:ring-0 transition-colors font-body text-body" id="rateKm" placeholder=" " type="text" value="Rp 12.500">
+<label class="font-body text-body" for="rateKm">Rate/km</label>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-primary text-sm" data-icon="check_circle">check_circle</span>
+</div>
+<div class="input-float-label">
+<input class="w-full bg-transparent border-2 border-outline-variant rounded-lg p-sm pt-3 pb-3 text-on-background focus:border-primary focus:ring-0 transition-colors font-body text-body" id="rasio" placeholder=" " type="text" value="10">
+<label class="font-body text-body" for="rasio">Rasio km/L</label>
+</div>
+<div class="input-float-label">
+<input class="w-full bg-transparent border-2 border-outline-variant rounded-lg p-sm pt-3 pb-3 text-on-background focus:border-primary focus:ring-0 transition-colors font-body text-body" id="solar" placeholder=" " type="text" value="Rp 6.800">
+<label class="font-body text-body" for="solar">Harga Solar</label>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-lg mb-lg">
+<div class="flex items-center justify-between mb-sm">
+<div>
+<h4 class="font-body text-body font-bold text-on-background">Estimasi Tol</h4>
+<p class="font-caption text-caption text-on-surface-variant">Otomatis tambahkan biaya tol berdasarkan rute.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value="">
+<div class="w-11 h-6 bg-surface-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-lg">
+<div class="flex justify-between items-center mb-xs">
+<label class="font-body text-body font-bold text-on-background">Platform Fee %</label>
+<span class="font-body text-body text-primary font-bold">12%</span>
+</div>
+<input class="w-full h-2 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-primary-container" max="15" min="1" type="range" value="12">
+<div class="flex justify-between font-caption text-caption text-on-surface-variant mt-1">
+<span class="">1%</span>
+<span class="">15%</span>
+</div>
+</div>
+</div>
+<!-- Right Panel: Live Calculator -->
+<div class="lg:col-span-5 flex flex-col gap-md">
+<div class="bg-primary-container text-on-primary-container rounded-xl p-lg shadow-sm relative overflow-hidden h-full flex flex-col justify-center border border-primary">
+<!-- Abstract geometric background decoration -->
+<div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-primary/20 blur-3xl pointer-events-none"></div>
+<div class="relative z-10">
+<h3 class="font-h3 text-h3 mb-md flex items-center gap-xs opacity-90">
+<span class="material-symbols-outlined" data-icon="calculate">calculate</span>
+                                Live Calculator Preview
+                            </h3>
+<div class="bg-surface-container-lowest/10 rounded-lg p-md backdrop-blur-sm border border-on-primary-container/20">
+<div class="flex items-center gap-sm mb-sm border-b border-on-primary-container/20 pb-sm">
+<span class="material-symbols-outlined" data-icon="route">route</span>
+<span class="font-body text-body font-bold">Indramayu → Cirebon</span>
+</div>
+<div class="flex justify-between items-end">
+<div class="flex flex-col">
+<span class="font-caption text-caption opacity-80 mb-1">Distance</span>
+<span class="font-h2 text-h2 font-bold">28.4 km</span>
+</div>
+<span class="material-symbols-outlined text-3xl opacity-50 mb-1" data-icon="arrow_forward">arrow_forward</span>
+<div class="flex flex-col items-end">
+<span class="font-caption text-caption opacity-80 mb-1">Total Biaya</span>
+<span class="font-data-display text-data-display text-primary-fixed">Rp 1.250.000</span>
+</div>
+</div>
+</div>
+<p class="font-caption text-caption mt-sm opacity-80 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="info">info</span>
+                                Includes base rate, per km rate, and estimated fuel.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Toast Notification (Hidden by default, shown via JS) -->
+<div class="fixed bottom-margin-desktop right-margin-desktop bg-inverse-surface text-inverse-on-surface px-lg py-md rounded-lg shadow-lg flex items-center gap-sm transform translate-y-20 opacity-0 transition-all duration-300 z-50" id="toast">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="check_circle">check_circle</span>
+<span class="font-body text-body font-bold">Tarif dipublikasikan</span>
+</div>
+<script>
+        document.getElementById('publishBtn').addEventListener('click', function() {
+            const btn = this;
+            btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span> Processing...';
+            btn.classList.add('opacity-80', 'pointer-events-none');
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Publish';
+                btn.classList.remove('opacity-80', 'pointer-events-none');
+                
+                const toast = document.getElementById('toast');
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-0', 'opacity-100');
+                
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                    toast.classList.remove('translate-y-0', 'opacity-100');
+                }, 3000);
+            }, 1000);
+        });
+    </script>
+
+
+</body></html>

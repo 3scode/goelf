@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GoElf - Home Customer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#904848",
+                        "inverse-surface": "#2d312e",
+                        "surface-container-high": "#e6e9e4",
+                        "tertiary": "#733132",
+                        "surface-variant": "#e0e3df",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc9c1",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001e2f",
+                        "secondary-container": "#b9dffd",
+                        "on-tertiary-fixed": "#3c070b",
+                        "tertiary-fixed": "#ffdad8",
+                        "secondary": "#3d627c",
+                        "on-surface-variant": "#3f4943",
+                        "inverse-primary": "#8bd6af",
+                        "outline": "#6f7a72",
+                        "background": "#f7faf5",
+                        "primary-fixed-dim": "#8bd6af",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#743233",
+                        "on-secondary-container": "#3e637d",
+                        "surface-bright": "#f7faf5",
+                        "on-background": "#181d1a",
+                        "surface-tint": "#1c6b4b",
+                        "surface-container-highest": "#e0e3df",
+                        "on-secondary-fixed-variant": "#244a64",
+                        "surface": "#f7faf5",
+                        "inverse-on-surface": "#eef2ed",
+                        "on-tertiary-container": "#ffcbc9",
+                        "on-primary-container": "#9be7bf",
+                        "surface-container": "#ecefea",
+                        "surface-container-low": "#f1f4ef",
+                        "primary": "#005135",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-surface": "#181d1a",
+                        "on-primary-fixed-variant": "#005236",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#002113",
+                        "surface-dim": "#d8dbd6",
+                        "primary-container": "#1b6a4a",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#a6f3ca",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#a6cbe9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "margin-desktop": "24px",
+                        "sm": "8px",
+                        "base": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "caption": ["Inter"],
+                        "body": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "h1-mobile": ["Inter"],
+                        "h3": ["Inter"],
+                        "h1": ["Inter"],
+                        "h2": ["Inter"],
+                        "currency-display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "h1-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "h3": ["18px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "h1": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "h2": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "currency-display": ["22px", { "lineHeight": "28px", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #f7faf5;
+            color: #181d1a;
+            font-family: 'Inter', sans-serif;
+        }
+        .pulse-dot {
+            animation: pulse 1.2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(27, 106, 74, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(27, 106, 74, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(27, 106, 74, 0); }
+        }
+        .card-lift {
+            transition: all 0.2s ease-in-out;
+        }
+        .card-lift:hover, .card-lift:active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(57, 94, 120, 0.1), 0 2px 4px -1px rgba(57, 94, 120, 0.06);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background pb-24 md:pb-0 pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-dim flex justify-between items-center px-margin-mobile h-16 shadow-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" data-icon="account_circle" style="font-size: 28px;">account_circle</span>
+<h1 class="font-h2 text-h2-mobile text-primary dark:text-primary-fixed-dim font-bold">Halo, Budi</h1>
+</div>
+<button class="text-primary dark:text-primary-fixed-dim scale-95 active:scale-90 transition-transform duration-150 p-2 rounded-full hover:bg-surface-container dark:hover:bg-inverse-surface">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto space-y-lg mt-md">
+<!-- Trip Aktif Card -->
+<section class="bg-surface-container-low rounded-xl p-md shadow-sm border border-surface-variant card-lift">
+<div class="flex justify-between items-start mb-sm">
+<div class="flex items-center gap-xs">
+<div class="w-3 h-3 rounded-full bg-primary-container pulse-dot"></div>
+<span class="font-label-lg text-label-lg text-primary-container">Sedang berjalan • Titik 2/4</span>
+</div>
+<div class="text-right">
+<span class="font-caption text-caption text-on-surface-variant block">ETA</span>
+<span class="font-h3 text-h3 text-on-surface">15 menit</span>
+</div>
+</div>
+<div class="h-32 rounded-lg bg-surface-variant mb-md relative overflow-hidden flex items-center justify-center">
+<div class="relative w-full h-full">
+    <img alt="Google Maps Route" class="object-cover w-full h-full opacity-80" src="https://maps.googleapis.com/maps/api/staticmap?center=-6.9175,107.6191&amp;zoom=13&amp;size=600x300&amp;path=color:0x0000ff|weight:5|-6.9147,107.6098|-6.9175,107.6191|-6.9210,107.6300&amp;key=YOUR_API_KEY_HERE">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div class="w-4 h-4 bg-primary rounded-full border-2 border-white pulse-dot"></div>
+    </div>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low to-transparent pointer-events-none"></div>
+<div class="absolute bottom-sm left-sm bg-surface rounded-full px-sm py-xs shadow-sm flex items-center gap-xs border border-surface-variant">
+<span class="material-symbols-outlined text-secondary" style="font-size: 16px;">directions_bus</span>
+<span class="font-caption text-caption font-bold text-on-surface">B 1234 XYZ</span>
+</div>
+</div>
+<button class="w-full bg-surface-variant text-primary-container font-label-lg text-label-lg py-sm rounded-full flex justify-center items-center gap-xs scale-100 active:scale-97 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-size: 20px;">map</span>
+                Buka Tracking
+            </button>
+</section>
+<!-- Main CTA -->
+<section>
+<button class="w-full bg-primary-container text-on-primary font-h3 text-h3 py-xl rounded-xl shadow-md flex flex-col items-center justify-center gap-sm scale-100 active:scale-97 transition-transform duration-200 hover:bg-primary">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 48px; font-variation-settings: 'FILL' 1;">groups</span>
+                Pesan Elf Rombongan
+            </button>
+</section>
+<!-- Riwayat Ringkas -->
+<section>
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-h3 text-h3 text-on-surface">Riwayat Perjalanan</h2>
+<button class="font-label-lg text-label-lg text-secondary">Lihat Semua</button>
+</div>
+<div class="space-y-sm">
+<!-- Trip 1 -->
+<div class="bg-surface rounded-lg p-md shadow-sm border border-surface-variant card-lift flex justify-between items-center">
+<div class="flex flex-col gap-xs">
+<span class="font-caption text-caption bg-surface-container-highest text-on-surface px-xs py-1 rounded w-fit">20 Okt 2023</span>
+<div class="font-body text-body font-medium text-on-surface flex items-center gap-xs">
+                            Indramayu <span class="material-symbols-outlined text-outline" style="font-size: 16px;">arrow_forward</span> Bandung
+                        </div>
+</div>
+<div class="font-label-lg text-label-lg text-primary px-sm py-xs bg-primary-fixed rounded-full border border-primary-fixed-dim">
+                        Selesai
+                    </div>
+</div>
+<!-- Trip 2 -->
+<div class="bg-surface rounded-lg p-md shadow-sm border border-surface-variant card-lift flex justify-between items-center">
+<div class="flex flex-col gap-xs">
+<span class="font-caption text-caption bg-surface-container-highest text-on-surface px-xs py-1 rounded w-fit">12 Sep 2023</span>
+<div class="font-body text-body font-medium text-on-surface flex items-center gap-xs">
+                            Cirebon <span class="material-symbols-outlined text-outline" style="font-size: 16px;">arrow_forward</span> Jakarta
+                        </div>
+</div>
+<div class="font-label-lg text-label-lg text-primary px-sm py-xs bg-primary-fixed rounded-full border border-primary-fixed-dim">
+                        Selesai
+                    </div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface-container dark:bg-surface-container-low shadow-[0_-1px_3px_rgba(0,0,0,0.1)] rounded-t-xl">
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-secondary-fixed-dim rounded-full px-5 py-1 scale-100 active:scale-97 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-lg text-label-lg mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant py-1 hover:bg-surface-variant dark:hover:bg-inverse-surface rounded-full px-5 scale-100 active:scale-97 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-lg text-label-lg mt-1">Riwayat</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant py-1 hover:bg-surface-variant dark:hover:bg-inverse-surface rounded-full px-5 scale-100 active:scale-97 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-lg text-label-lg mt-1">Profil</span>
+</button>
+</nav>
+
+
+</body></html>

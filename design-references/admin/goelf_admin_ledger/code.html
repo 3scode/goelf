@@ -1,0 +1,506 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GoElf Admin - Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#005236",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "tertiary-fixed-dim": "#ffba31",
+                        "primary-fixed-dim": "#8bd6af",
+                        "surface-container": "#ecefe9",
+                        "outline-variant": "#bfc9c1",
+                        "error": "#ba1a1a",
+                        "on-background": "#191d1a",
+                        "tertiary": "#5e4000",
+                        "on-secondary-container": "#3e637d",
+                        "on-tertiary-container": "#ffcf80",
+                        "on-tertiary-fixed": "#271900",
+                        "secondary-container": "#b9dffd",
+                        "secondary": "#3d627c",
+                        "surface-dim": "#d8dbd6",
+                        "surface-container-highest": "#e0e3de",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#1c6b4b",
+                        "primary": "#005135",
+                        "on-secondary-fixed": "#001e2f",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7faf5",
+                        "inverse-surface": "#2d312e",
+                        "primary-container": "#1b6a4a",
+                        "tertiary-container": "#7c5600",
+                        "outline": "#6f7a72",
+                        "on-secondary-fixed-variant": "#244a64",
+                        "on-primary": "#ffffff",
+                        "tertiary-fixed": "#ffdeab",
+                        "on-primary-container": "#9be7bf",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#002113",
+                        "surface-bright": "#f7faf5",
+                        "background": "#f7faf5",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#a6f3ca",
+                        "inverse-on-surface": "#eff2ec",
+                        "surface-container-high": "#e6e9e4",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-surface": "#191d1a",
+                        "surface-variant": "#e0e3de",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f1f4ef",
+                        "on-surface-variant": "#3f4943",
+                        "secondary-fixed-dim": "#a6cbe9",
+                        "inverse-primary": "#8bd6af"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "xl": "48px",
+                        "margin-desktop": "32px",
+                        "md": "16px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "h1-mobile": ["Inter"],
+                        "body": ["Inter"],
+                        "caption": ["Inter"],
+                        "h1": ["Inter"],
+                        "h2": ["Inter"],
+                        "data-display": ["Inter"],
+                        "h3": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h1-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "body": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "h1": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "h2": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "data-display": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "h3": ["18px", { "lineHeight": "24px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        /* Elevation Level 1 */
+        .elevation-1 {
+            box-shadow: 0 4px 4px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--tw-colors-outline-variant);
+        }
+        /* Hover Elevation Level 3 */
+        .elevation-hover:hover {
+            box-shadow: 0 12px 12px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+            transition: all 0.2s ease-out;
+        }
+        /* Active Tab Underline */
+        .tab-active {
+            border-bottom: 2px solid var(--tw-colors-primary);
+            color: var(--tw-colors-primary);
+            font-weight: 700;
+        }
+        /* Hide scrollbar for clean UI */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #d8dbd6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #bfc9c1; }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body text-body antialiased flex w-full h-screen overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-surface-container-low h-screen w-64 fixed left-0 top-0 border-r border-outline-variant z-50 flex flex-col p-md">
+<!-- Brand Header -->
+<div class="mb-lg px-md"><img src="https://lh3.googleusercontent.com/aida/AP1WRLvaPAuVpfrzA4dTrRMu9oAxRSVVp5FSImIEHrX-3VgWJrnjuHagAmzhxvgKBLXRzxbKlLP9TWkBmlmnK-xp2h_2ZdHTVzzPc4vgWEKyklmAbqACEVsgtYB8-pmc1gVMq5U10NkJlCfSJtn0XbAtBpnRjgrfHibe5PeyJ5XG7HQK-lo3YCxC8-WZN08vqbqapGtodKb21tRwWHKjjsmxuug18VpS0UcT0hWPnl-nx0rq9sLnU68MVO6BIReL" alt="GoElf Transportation Logo" class="h-16 w-auto object-contain mb-sm"></div>
+<!-- Navigation Links -->
+<ul class="flex flex-col gap-sm flex-1">
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors hover:bg-surface-container-highest active:scale-95 transition-transform duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span class="">Radar</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors hover:bg-surface-container-highest active:scale-95 transition-transform duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">conveyor_belt</span>
+<span class="">Dispatcher</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors hover:bg-surface-container-highest active:scale-95 transition-transform duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">person_pin_circle</span>
+<span class="">Driver</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors hover:bg-surface-container-highest active:scale-95 transition-transform duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="">Tarif</span>
+</a>
+</li>
+<li class="">
+<!-- ACTIVE TAB -->
+<a class="flex items-center gap-sm px-md py-sm bg-primary-container text-on-primary-container rounded-lg active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined icon-fill">account_balance_wallet</span>
+<span class="">Ledger</span>
+</a>
+</li>
+</ul>
+<!-- Footer Actions -->
+<div class="mt-auto border-t border-outline-variant pt-sm">
+<ul class="flex flex-col gap-sm mb-sm">
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="">Settings</span>
+</a>
+</li>
+<li class="">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="">Help</span>
+</a>
+</li>
+</ul>
+<button class="w-full flex items-center justify-center gap-sm px-md py-sm text-error hover:bg-error-container/20 rounded-lg transition-colors font-bold">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </button>
+</div>
+</nav>
+<!-- Main Content Wrapper (Offsets Sidebar) -->
+<div class="flex-1 ml-64 flex flex-col h-screen relative">
+<!-- TopAppBar (Shared Component) -->
+<header class="bg-surface h-16 sticky top-0 z-40 border-b border-outline-variant shadow-sm flex justify-between items-center w-full px-margin-desktop">
+<div class="flex items-center gap-lg">
+<h2 class="font-h3 text-h3 font-bold text-primary">GoElf Transportation</h2>
+<nav class="hidden md:flex gap-md ml-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-body" href="#">Active</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-body" href="#">Idle</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-body" href="#">SOS</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-body" href="#">Orders</a>
+</nav>
+</div>
+<div class="flex items-center gap-sm">
+<button class="hover:bg-surface-variant/50 rounded-full p-2 active:scale-97 transition-all text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="hover:bg-surface-variant/50 rounded-full p-2 active:scale-97 transition-all text-on-surface-variant">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional headshot of an Indonesian logistics administrator wearing a clean uniform, bright lighting, corporate style, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDArw9KxS1DL85u3ZqiXXsnZ84ernsnn1e9k8Zcumh_VrpXLYxZE0mlUFvey_sgTjQaTkRDAZ3z2Ix_NEZpObWzlKb7j743ZdGIL8XLV_r7KeFuEoiuObimxYZB6yU7pHw9USUt36A1BBwOUAHoXNMz-pWL7Y50-vPQbLSJP04VRpK5VaVlTXG6PYAmclDjTkV_IcR9-tz_i4J8StD6pEfE7iqiqXRCmjYcMuNpv_NoSbL2tFGi8QPnoA">
+</button>
+</div>
+</header>
+<!-- Page Canvas -->
+<main class="flex-1 overflow-y-auto p-margin-desktop bg-background flex flex-col gap-xl">
+<!-- Page Header & Global Filters -->
+<section class="flex flex-col md:flex-row justify-between items-start md:items-center gap-md">
+<div>
+<h1 class="font-h1 text-h1 text-on-background">Ledger</h1>
+<p class="font-body text-body text-on-surface-variant mt-xs">Ringkasan transaksi dan mutasi keuangan operasional.</p>
+</div>
+<div class="flex items-center gap-sm flex-wrap">
+<!-- Date Range Filter -->
+<div class="flex items-center bg-surface border border-outline-variant rounded-lg px-3 py-2 elevation-1 cursor-pointer hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">calendar_month</span>
+<span class="font-body text-body text-on-surface text-sm">1 Okt - 31 Okt 2023</span>
+</div>
+<!-- Transaction Type Dropdown -->
+<div class="flex items-center bg-surface border border-outline-variant rounded-lg px-3 py-2 elevation-1 cursor-pointer hover:border-primary transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">filter_list</span>
+<span class="font-body text-body text-on-surface text-sm">Semua Jenis</span>
+</div>
+<!-- Export Action -->
+<button class="flex items-center gap-2 bg-surface text-on-surface border border-outline-variant rounded-lg px-4 py-2 hover:bg-surface-variant transition-colors active:scale-95 font-body text-body font-bold elevation-1">
+<span class="material-symbols-outlined">import_export</span>
+                        Export CSV
+                    </button>
+</div>
+</section>
+<!-- KPI Row (Bento Grid Style) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- KPI 1: Omset Total -->
+<div class="bg-surface p-lg rounded-xl elevation-1 elevation-hover flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-primary-container/10 rounded-full blur-xl group-hover:bg-primary-container/20 transition-all"></div>
+<div class="flex justify-between items-start">
+<p class="font-body text-body text-on-surface-variant font-bold">Omset Total</p>
+<span class="material-symbols-outlined text-primary">account_balance</span>
+</div>
+<div>
+<h3 class="font-data-display text-data-display text-on-background" data-count="145800000" data-prefix="Rp ">Rp 145.800.000</h3>
+</div>
+<div class="flex items-center gap-1 mt-auto">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+<span class="font-caption text-caption text-primary font-bold">+12.5%</span>
+<span class="font-caption text-caption text-outline">vs bulan lalu</span>
+</div>
+</div>
+<!-- KPI 2: Fee Platform -->
+<div class="bg-surface p-lg rounded-xl elevation-1 elevation-hover flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-tertiary-container/10 rounded-full blur-xl group-hover:bg-tertiary-container/20 transition-all"></div>
+<div class="flex justify-between items-start">
+<p class="font-body text-body text-on-surface-variant font-bold">Fee Platform (3%)</p>
+<span class="material-symbols-outlined text-tertiary">pie_chart</span>
+</div>
+<div>
+<h3 class="font-data-display text-data-display text-on-background" data-count="4374000" data-prefix="Rp ">Rp 4.374.000</h3>
+</div>
+<div class="flex items-center gap-1 mt-auto">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+<span class="font-caption text-caption text-primary font-bold">+12.5%</span>
+</div>
+</div>
+<!-- KPI 3: Payout Driver -->
+<div class="bg-surface p-lg rounded-xl elevation-1 elevation-hover flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute -right-4 -top-4 w-24 h-24 bg-secondary-container/20 rounded-full blur-xl group-hover:bg-secondary-container/40 transition-all"></div>
+<div class="flex justify-between items-start">
+<p class="font-body text-body text-on-surface-variant font-bold">Payout Driver</p>
+<span class="material-symbols-outlined text-secondary">local_shipping</span>
+</div>
+<div>
+<h3 class="font-data-display text-data-display text-on-background" data-count="141426000" data-prefix="Rp ">Rp 141.426.000</h3>
+</div>
+<div class="flex items-center gap-1 mt-auto">
+<span class="material-symbols-outlined text-primary text-sm">trending_up</span>
+<span class="font-caption text-caption text-primary font-bold">+11.2%</span>
+</div>
+</div>
+<!-- KPI 4: Deposit Aktif -->
+<div class="bg-primary p-lg rounded-xl elevation-1 shadow-lg shadow-primary/20 flex flex-col gap-sm relative overflow-hidden">
+<div class="absolute right-0 bottom-0 opacity-20 pointer-events-none transform translate-x-1/4 translate-y-1/4">
+<span class="material-symbols-outlined text-9xl">savings</span>
+</div>
+<div class="flex justify-between items-start relative z-10">
+<p class="font-body text-body text-on-primary font-bold opacity-90">Deposit Aktif</p>
+</div>
+<div class="relative z-10">
+<h3 class="font-data-display text-data-display text-on-primary" data-count="8500000" data-prefix="Rp ">Rp 8.500.000</h3>
+</div>
+<div class="flex items-center gap-1 mt-auto relative z-10 bg-on-primary-fixed-variant/30 rounded px-2 py-0.5 w-max">
+<span class="font-caption text-caption text-on-primary">124 Driver Terdaftar</span>
+</div>
+</div>
+</section>
+<!-- Table Section -->
+<section class="bg-surface rounded-xl border border-outline-variant overflow-hidden elevation-1 flex flex-col flex-1 min-h-[400px]">
+<!-- Internal Tabs -->
+<div class="flex border-b border-outline-variant px-lg pt-sm gap-lg">
+<button class="font-body text-body pb-sm tab-active cursor-pointer" onclick="switchTab('semua')">Semua</button>
+<button class="font-body text-body pb-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" onclick="switchTab('payout')">Payout</button>
+<button class="font-body text-body pb-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer" onclick="switchTab('deposit')">Deposit</button>
+</div>
+<!-- Data Table (Visible by default) -->
+<div class="overflow-x-auto w-full flex-1 block" id="table-view">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-lowest border-b border-outline-variant sticky top-0">
+<tr>
+<th class="font-caption text-caption font-bold text-on-surface-variant p-md whitespace-nowrap">Tanggal</th>
+<th class="font-caption text-caption font-bold text-on-surface-variant p-md whitespace-nowrap">Jenis</th>
+<th class="font-caption text-caption font-bold text-on-surface-variant p-md whitespace-nowrap">ID Transaksi</th>
+<th class="font-caption text-caption font-bold text-on-surface-variant p-md">Driver</th>
+<th class="font-caption text-caption font-bold text-on-surface-variant p-md text-right whitespace-nowrap">Nominal (Rp)</th>
+<th class="font-caption text-caption font-bold text-on-surface-variant p-md">Status</th>
+<th class="font-caption text-caption font-bold text-on-surface-variant p-md text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-md font-body text-body text-on-surface whitespace-nowrap">24 Okt, 14:30</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-primary-container/10 text-primary border border-primary/20">
+                                        Payout
+                                    </span>
+</td>
+<td class="p-md font-body text-body text-on-surface-variant">#TRX-9921</td>
+<td class="p-md">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-xs font-bold text-on-surface-variant">B</div>
+<span class="font-body text-body text-on-surface">Budi Santoso</span>
+</div>
+</td>
+<td class="p-md font-body text-body font-bold text-on-surface text-right text-error">- 1.250.000</td>
+<td class="p-md">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-caption text-caption text-on-surface">Sukses</span>
+</div>
+</td>
+<td class="p-md text-center">
+<button class="text-secondary hover:text-primary transition-colors p-1 rounded hover:bg-surface-variant">
+<span class="material-symbols-outlined text-lg">read_more</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-md font-body text-body text-on-surface whitespace-nowrap">24 Okt, 10:15</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-tertiary-container/10 text-tertiary-container border border-tertiary-container/20">
+                                        Deposit
+                                    </span>
+</td>
+<td class="p-md font-body text-body text-on-surface-variant">#DEP-8842</td>
+<td class="p-md">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-xs font-bold text-on-surface-variant">A</div>
+<span class="font-body text-body text-on-surface">Agus Pratama</span>
+</div>
+</td>
+<td class="p-md font-body text-body font-bold text-on-surface text-right text-primary">+ 500.000</td>
+<td class="p-md">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-caption text-caption text-on-surface">Sukses</span>
+</div>
+</td>
+<td class="p-md text-center">
+<button class="text-secondary hover:text-primary transition-colors p-1 rounded hover:bg-surface-variant">
+<span class="material-symbols-outlined text-lg">read_more</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="p-md font-body text-body text-on-surface whitespace-nowrap">23 Okt, 16:45</td>
+<td class="p-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-primary-container/10 text-primary border border-primary/20">
+                                        Payout
+                                    </span>
+</td>
+<td class="p-md font-body text-body text-on-surface-variant">#TRX-9920</td>
+<td class="p-md">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-surface-variant flex items-center justify-center text-xs font-bold text-on-surface-variant">S</div>
+<span class="font-body text-body text-on-surface">Siti Rahma</span>
+</div>
+</td>
+<td class="p-md font-body text-body font-bold text-on-surface text-right text-error">- 850.000</td>
+<td class="p-md">
+<div class="flex items-center gap-1">
+<div class="w-2 h-2 rounded-full bg-tertiary-fixed-dim"></div>
+<span class="font-caption text-caption text-on-surface">Pending</span>
+</div>
+</td>
+<td class="p-md text-center">
+<button class="text-secondary hover:text-primary transition-colors p-1 rounded hover:bg-surface-variant">
+<span class="material-symbols-outlined text-lg">read_more</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Empty State (Hidden by default, shown via JS if needed) -->
+<div class="hidden flex-col items-center justify-center flex-1 p-xl text-center" id="empty-state">
+<div class="w-48 h-48 bg-contain bg-center bg-no-repeat mb-lg opacity-80" data-alt="A clean, minimalist 3D illustration of an empty open folder or floating papers with a slight shadow, soft studio lighting, professional corporate financial aesthetic, subtle green and gray tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC5ebYIOlHT9u78Udu6moeymoyCO6zEPKo6bYFWmpdK9RBZa9p7Ht_Lk6M-VDj_DQgloppmOY7H0puJi4ad05e-cBtsCLzU2KrdhlfHlCAgH_KkHkh3Hl-glvpUSVfWkrSO3iYSP9eGR2r3xlndJMlihgGVAiM9azQvixhAG9hYyPSsbuOuVPJ8HTOVijIYb72WE39UgodE3qOaQ9S3G9Vaub2D_QY1Pa-zk_YSUKUv4DHUPtCX2N5AoA')"></div>
+<h3 class="font-h3 text-h3 text-on-surface font-bold mb-xs">Tidak ada transaksi di periode ini</h3>
+<p class="font-body text-body text-on-surface-variant mb-lg max-w-md">Data ledger untuk filter yang dipilih kosong. Silakan ubah rentang tanggal atau jenis transaksi.</p>
+<button class="bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary font-bold py-2 px-6 rounded-lg transition-colors active:scale-95 shadow-sm">
+                        Yuk, cek filter lain
+                    </button>
+</div>
+</section>
+<!-- Bottom spacing -->
+<div class="h-8"></div>
+</main>
+</div>
+<!-- Scripts for Interaction -->
+<script>
+        // Count-up Animation Logic
+        document.addEventListener("DOMContentLoaded", () => {
+            const elements = document.querySelectorAll('[data-count]');
+            
+            elements.forEach(el => {
+                const target = parseInt(el.getAttribute('data-count'), 10);
+                const prefix = el.getAttribute('data-prefix') || '';
+                const duration = 1500; // ms
+                const start = 0;
+                let startTime = null;
+
+                const formatCurrency = (num) => {
+                    return new Intl.NumberFormat('id-ID').format(Math.floor(num));
+                };
+
+                const animate = (currentTime) => {
+                    if (!startTime) startTime = currentTime;
+                    const progress = Math.min((currentTime - startTime) / duration, 1);
+                    
+                    // Ease out expo
+                    const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+                    
+                    const currentVal = start + (target - start) * easeOut;
+                    el.textContent = `${prefix}${formatCurrency(currentVal)}`;
+
+                    if (progress < 1) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        el.textContent = `${prefix}${formatCurrency(target)}`;
+                    }
+                };
+                
+                // Add a small delay for visual effect
+                setTimeout(() => {
+                    requestAnimationFrame(animate);
+                }, 300);
+            });
+        });
+
+        // Simple Tab Switching Logic (Mocking Empty State for 'Deposit' tab)
+        function switchTab(tabId) {
+            // Update active tab styles (simplified for demo)
+            const tabs = document.querySelectorAll('button[onclick^="switchTab"]');
+            tabs.forEach(tab => {
+                if(tab.getAttribute('onclick').includes(tabId)) {
+                    tab.classList.add('tab-active');
+                    tab.classList.remove('text-on-surface-variant');
+                } else {
+                    tab.classList.remove('tab-active');
+                    tab.classList.add('text-on-surface-variant');
+                }
+            });
+
+            const tableView = document.getElementById('table-view');
+            const emptyState = document.getElementById('empty-state');
+
+            // Mock logic: Show empty state ONLY on 'deposit' tab to demonstrate the UI
+            if (tabId === 'deposit') {
+                tableView.classList.add('hidden');
+                tableView.classList.remove('block');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+            } else {
+                tableView.classList.remove('hidden');
+                tableView.classList.add('block');
+                emptyState.classList.add('hidden');
+                emptyState.classList.remove('flex');
+            }
+        }
+    </script>
+
+
+</body></html>

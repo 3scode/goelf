@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GoElf - Sewa Elf Rombongan, No Ribet</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200..700,0..1,-50..200&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-fixed": "#002113",
+                        "inverse-on-surface": "#eff2ec",
+                        "tertiary-fixed": "#ffdeab",
+                        "primary-fixed": "#a6f3ca",
+                        "outline-variant": "#bfc9c1",
+                        "surface-bright": "#f7faf5",
+                        "on-surface": "#191d1a",
+                        "on-tertiary-fixed-variant": "#5f4100",
+                        "on-secondary-container": "#3e637d",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#8bd6af",
+                        "secondary-fixed": "#c9e6ff",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#271900",
+                        "on-primary-container": "#9be7bf",
+                        "primary-container": "#1b6a4a",
+                        "surface-container": "#ecefe9",
+                        "surface": "#f7faf5",
+                        "surface-container-low": "#f1f4ef",
+                        "primary-fixed-dim": "#8bd6af",
+                        "secondary-fixed-dim": "#a6cbe9",
+                        "surface-variant": "#e0e3de",
+                        "secondary-container": "#b9dffd",
+                        "background": "#f7faf5",
+                        "tertiary-container": "#7c5600",
+                        "surface-container-highest": "#e0e3de",
+                        "secondary": "#3d627c",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#1c6b4b",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#5e4000",
+                        "inverse-surface": "#2d312e",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e6e9e4",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#191d1a",
+                        "surface-dim": "#d8dbd6",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#244a64",
+                        "on-primary-fixed-variant": "#005236",
+                        "on-secondary-fixed": "#001e2f",
+                        "outline": "#6f7a72",
+                        "tertiary-fixed-dim": "#ffba31",
+                        "on-surface-variant": "#3f4943",
+                        "primary": "#005135",
+                        "on-tertiary-container": "#ffcf80"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                    spacing: {
+                        "margin-mobile": "16px",
+                        base: "4px",
+                        "margin-desktop": "32px",
+                        xl: "48px",
+                        xs: "4px",
+                        md: "16px",
+                        gutter: "16px",
+                        lg: "24px",
+                        sm: "8px"
+                    },
+                    fontFamily: {
+                        h3: ["Plus Jakarta Sans", "sans-serif"],
+                        caption: ["Plus Jakarta Sans", "sans-serif"],
+                        "h1-mobile": ["Plus Jakarta Sans", "sans-serif"],
+                        body: ["Plus Jakarta Sans", "sans-serif"],
+                        h1: ["Plus Jakarta Sans", "sans-serif"],
+                        h2: ["Plus Jakarta Sans", "sans-serif"],
+                        "data-display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    fontSize: {
+                        h3: ["18px", { lineHeight: "24px", fontWeight: "700", letterSpacing: "-0.01em" }],
+                        caption: ["12px", { lineHeight: "16px", fontWeight: "400" }],
+                        "h1-mobile": ["32px", { lineHeight: "40px", fontWeight: "800", letterSpacing: "-0.02em" }],
+                        body: ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+                        h1: ["40px", { lineHeight: "48px", fontWeight: "800", letterSpacing: "-0.02em" }],
+                        h2: ["24px", { lineHeight: "32px", fontWeight: "700", letterSpacing: "-0.02em" }],
+                        "data-display": ["22px", { lineHeight: "28px", letterSpacing: "-0.02em", fontWeight: "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-dot {
+            animation: pulse 1.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.1); }
+        }
+        .btn-active:active {
+            transform: scale(0.97);
+        }
+        .card-hover {
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        .card-hover:hover {
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.08);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body font-normal antialiased">
+<!-- TopNavBar -->
+<nav class="bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-md fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center h-20 px-margin-desktop max-w-7xl mx-auto">
+<a class="flex items-center gap-2" href="#">
+<img alt="GoElf Logo" class="h-10 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoDRpb-bn27qrlvGOut0-A4aA8xgVQORerPRiq_zjU1xQdM10BCCBb4BxTlMI57QJQ_gsKhVL7U9nV0UBJv_v3h6IWkifrrA6wFphtfDG0OnjqYE-lqI31cY8d1omqDXLerfjax1fTfRamKJiHdIpP8xnV5qitkR-v_L4iss924nOOGw7up7OkB-CjQPsQDWBLcR-0zilmuy6TuCYb0txGbICm57_7ttYD9kIsRzW-opy385PcmheEPA">
+</a>
+<div class="hidden md:flex gap-lg items-center">
+<a class="text-on-surface-variant dark:text-on-surface hover:text-primary transition-colors font-body text-body font-medium" href="#features">Features</a>
+<a class="text-on-surface-variant dark:text-on-surface hover:text-primary transition-colors font-body text-body font-medium" href="#how-to-order">How to Order</a>
+<a class="text-on-surface-variant dark:text-on-surface hover:text-primary transition-colors font-body text-body font-medium" href="#faq">FAQ</a>
+<a class="bg-primary-container text-on-primary-fixed font-h3 text-[18px] font-medium px-lg py-sm rounded-lg hover:scale-95 transition-transform duration-200 btn-active" href="#download">Unduh APK</a>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="pt-32 pb-xl px-margin-desktop max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div class="flex flex-col gap-lg">
+<h1 class="font-h1 text-h1 text-on-background">Sewa Elf Rombongan, No Ribet</h1>
+<p class="font-body text-body text-on-surface-variant max-w-md">Booking sendiri, harga transparan, bayar DP/Lunas, pantau armada live.</p>
+<div class="flex flex-wrap gap-md">
+<a class="border border-primary-container text-primary-container font-h3 text-[18px] font-medium px-lg py-sm rounded-lg hover:bg-primary-container/10 transition-colors btn-active flex items-center gap-sm" href="#download-customer">
+<span class="material-symbols-outlined">download</span> Unduh APK Customer
+                    </a>
+<a class="border border-primary-container text-primary-container font-h3 text-[18px] font-medium px-lg py-sm rounded-lg hover:bg-primary-container/10 transition-colors btn-active flex items-center gap-sm" href="#download-driver">
+<span class="material-symbols-outlined">download</span> Unduh APK Driver
+                    </a>
+</div>
+<p class="font-caption text-caption text-outline">Tersedia untuk Android</p>
+</div>
+<div class="relative flex justify-center items-center">
+<div class="relative w-full max-w-md mx-auto flex items-center justify-center overflow-hidden rounded-[2rem]">
+    <img alt="GoElf Live Tracking Mockup" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLsI_lA4c0EtmMEfMfaRUTnq8M2HLdl65BtNaEAxMSLu9f8PCuqcHDHuO1G5skHlbHykEasf9iw_wJzU1pyOfge0mezIJPc1wcpcHEPqjr3v1vxo2iNl3eHedWilPO-zABtoAdf8NSZxf8P0Uy8K2omEQQ5qmKnkyFPdnOvV-D99hgNLKMnv-iXT6omIhqYnRtkfFQ4pjvgaqzW5aVrZ8H9xMDkz148_NgrwamVKuHhGnTXQEitbVR_KyM5H">
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="py-xl px-margin-desktop max-w-7xl mx-auto" id="features">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-lg">
+<!-- Card 1 -->
+<div class="p-lg rounded-[1.5rem] border border-outline-variant shadow-sm card-hover flex flex-col gap-md items-start">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-background">Harga Langsung Kelihatan</h3>
+<p class="font-body text-body text-on-surface-variant">Rincian harga dan biaya transparan sejak awal. Tidak ada biaya tersembunyi.</p>
+</div>
+<!-- Card 2 -->
+<div class="p-lg rounded-[1.5rem] border border-outline-variant shadow-sm card-hover flex flex-col gap-md items-start">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined">qr_code_scanner</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-background">Bayar DP atau Lunas</h3>
+<p class="font-body text-body text-on-surface-variant">Kemudahan pembayaran fleksibel dengan QRIS. Bisa pilih bayar DP dulu atau langsung lunas.</p>
+</div>
+<!-- Card 3 -->
+<div class="p-lg rounded-[1.5rem] border border-outline-variant shadow-sm card-hover flex flex-col gap-md items-start">
+<div class="relative w-12 h-12 rounded-full bg-primary-container text-on-primary-fixed flex items-center justify-center">
+<div class="absolute top-0 right-0 w-3 h-3 bg-error rounded-full pulse-dot border-2 border-surface-container-lowest"></div>
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<h3 class="font-h3 text-h3 text-on-background">Pantau Posisi Armada</h3>
+<p class="font-body text-body text-on-surface-variant">Lacak armada secara real-time via aplikasi. Memberikan kepastian posisi kendaraan Anda.</p>
+</div>
+</div>
+</section>
+<!-- Ordering Guide Section -->
+<section class="py-xl px-margin-desktop max-w-7xl mx-auto rounded-[2rem] my-xl" id="how-to-order">
+<div class="text-center mb-xl">
+<h2 class="font-h2 text-h2 text-on-background">Cara Mudah Memesan</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg relative">
+<!-- Connecting Line -->
+<div class="hidden md:block absolute top-6 left-[10%] right-[10%] h-0.5 bg-outline-variant"></div>
+<!-- Step 1 -->
+<div class="flex flex-col items-center text-center gap-sm relative z-10">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-fixed font-h3 text-h3 tabular-nums flex items-center justify-center shadow-md">1</div>
+<h3 class="font-h3 text-h3 text-on-background mt-sm">Unduh APK</h3>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center text-center gap-sm relative z-10">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-fixed font-h3 text-h3 tabular-nums flex items-center justify-center shadow-md">2</div>
+<h3 class="font-h3 text-h3 text-on-background mt-sm">Google Login</h3>
+</div>
+<!-- Step 3 -->
+<div class="flex flex-col items-center text-center gap-sm relative z-10">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-fixed font-h3 text-h3 tabular-nums flex items-center justify-center shadow-md">3</div>
+<h3 class="font-h3 text-h3 text-on-background mt-sm">Isi Titik Jalan &amp; Tanggal</h3>
+</div>
+<!-- Step 4 -->
+<div class="flex flex-col items-center text-center gap-sm relative z-10">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-fixed font-h3 text-h3 tabular-nums flex items-center justify-center shadow-md">4</div>
+<h3 class="font-h3 text-h3 text-on-background mt-sm">Bayar / Cash → Live Tracking</h3>
+</div>
+</div>
+</section>
+<!-- CTA Card Section -->
+<section class="py-xl px-margin-desktop max-w-7xl mx-auto mb-xl">
+<div class="bg-primary-container p-xl rounded-[2rem] flex flex-col md:flex-row items-center justify-between gap-lg shadow-lg">
+<div class="flex flex-col gap-sm">
+<h2 class="font-h2 text-h2 text-on-primary-fixed">Ada pertanyaan? Chat Admin</h2>
+</div>
+<a class="bg-[#25D366] hover:bg-[#128C7E] text-white px-lg py-sm rounded-full font-h3 text-[18px] font-medium flex items-center gap-sm transition-colors shadow-md btn-active whitespace-nowrap" href="#">
+<span class="material-symbols-outlined">chat</span>
+            WhatsApp
+        </a>
+</div>
+</section><section class="py-xl px-margin-desktop max-w-7xl mx-auto" id="download">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="p-xl rounded-lg border border-outline-variant flex flex-col gap-lg">
+<div class="flex flex-col gap-sm">
+<h2 class="font-h2 text-h2 text-on-background">GoElf Customer</h2>
+<p class="font-body text-body text-on-surface-variant">Solusi perjalanan rombongan dalam satu genggaman.</p>
+</div>
+<ul class="flex flex-col gap-sm">
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-primary">check_circle</span> Booking Instan</li>
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-primary">check_circle</span> Live Tracking</li>
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-primary">check_circle</span> Pembayaran QRIS</li>
+</ul>
+<div class="mt-auto pt-lg">
+<div class="text-caption text-outline mb-sm tabular-nums">Versi 1.0.4 (15MB)</div>
+<a class="bg-primary text-on-primary font-h3 text-[18px] font-medium px-lg py-sm rounded-lg flex items-center justify-center gap-sm hover:scale-95 transition-transform btn-active" href="#">
+<span class="material-symbols-outlined">download</span> Unduh APK Customer
+                </a>
+<p class="text-caption text-outline mt-sm text-center italic">Install manual - izinkan sumber tidak dikenal</p>
+</div>
+</div>
+<div class="p-xl rounded-lg border border-outline-variant flex flex-col gap-lg">
+<div class="flex flex-col gap-sm">
+<h2 class="font-h2 text-h2 text-on-background">GoElf Driver</h2>
+<p class="font-body text-body text-on-surface-variant">Kelola orderan dan navigasi rute dengan mudah.</p>
+</div>
+<ul class="flex flex-col gap-sm">
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-primary">check_circle</span> Manajemen Order</li>
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-primary">check_circle</span> Navigasi Rute</li>
+<li class="flex items-center gap-2 text-on-surface-variant"><span class="material-symbols-outlined text-primary">check_circle</span> Laporan Pendapatan</li>
+</ul>
+<div class="mt-auto pt-lg">
+<div class="text-caption text-outline mb-sm tabular-nums">Versi 1.0.2 (12MB)</div>
+<a class="border border-primary text-primary font-h3 text-[18px] font-medium px-lg py-sm rounded-lg flex items-center justify-center gap-sm hover:bg-primary/5 transition-colors btn-active" href="#">
+<span class="material-symbols-outlined">download</span> Unduh APK Driver
+                </a>
+<p class="text-caption text-outline mt-sm text-center italic">Install manual - izinkan sumber tidak dikenal</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-xl px-margin-desktop max-w-7xl mx-auto" id="faq">
+<div class="text-center mb-xl">
+<h2 class="font-h2 text-h2 text-on-background">Pertanyaan Umum</h2>
+</div>
+<div class="max-w-3xl mx-auto flex flex-col gap-md">
+<details class="group rounded-lg border border-outline-variant">
+<summary class="flex justify-between items-center p-lg cursor-pointer list-none">
+<span class="font-h3 text-h3 text-on-background">Bagaimana cara bayarnya?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-lg pb-lg text-body text-on-surface-variant">
+                Kami mendukung pembayaran fleksibel melalui QRIS, DP (Down Payment), atau langsung Lunas saat pemesanan.
+            </div>
+</details>
+<details class="group rounded-lg border border-outline-variant">
+<summary class="flex justify-between items-center p-lg cursor-pointer list-none">
+<span class="font-h3 text-h3 text-on-background">Apakah semua driver terverifikasi?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-lg pb-lg text-body text-on-surface-variant">
+                Ya, seluruh mitra driver GoElf telah melalui proses verifikasi dokumen dan pelatihan standar pelayanan.
+            </div>
+</details>
+<details class="group rounded-lg border border-outline-variant">
+<summary class="flex justify-between items-center p-lg cursor-pointer list-none">
+<span class="font-h3 text-h3 text-on-background">Area layanan GoElf?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-lg pb-lg text-body text-on-surface-variant">
+                Saat ini kami fokus melayani area Indramayu dan sekitarnya untuk perjalanan ke berbagai destinasi.
+            </div>
+</details>
+<details class="group rounded-lg border border-outline-variant">
+<summary class="flex justify-between items-center p-lg cursor-pointer list-none">
+<span class="font-h3 text-h3 text-on-background">Bahasa apa yang didukung?</span>
+<span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-lg pb-lg text-body text-on-surface-variant">
+                Aplikasi kami saat ini mendukung Bahasa Indonesia untuk memudahkan pengguna lokal.
+            </div>
+</details>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant dark:border-outline w-full py-xl mt-xl"><div class="grid grid-cols-1 md:grid-cols-3 gap-xl px-margin-desktop max-w-7xl mx-auto">
+<div class="flex flex-col gap-md">
+<img alt="GoElf Logo" class="h-10 w-auto self-start" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoDRpb-bn27qrlvGOut0-A4aA8xgVQORerPRiq_zjU1xQdM10BCCBb4BxTlMI57QJQ_gsKhVL7U9nV0UBJv_v3h6IWkifrrA6wFphtfDG0OnjqYE-lqI31cY8d1omqDXLerfjax1fTfRamKJiHdIpP8xnV5qitkR-v_L4iss924nOOGw7up7OkB-CjQPsQDWBLcR-0zilmuy6TuCYb0txGbICm57_7ttYD9kIsRzW-opy385PcmheEPA">
+<p class="font-body text-body text-on-surface-variant">Reliable Indramayu Transportation. Solusi transportasi rombongan terpercaya.</p>
+<p class="font-caption text-caption text-outline">© 2024 GoElf Transport. All rights reserved.</p>
+</div>
+<div class="flex flex-col gap-sm">
+<h3 class="font-h3 text-h3 text-on-background mb-sm">Quick Links</h3>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-body" href="#features">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-body" href="#how-to-order">How to Order</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-body" href="#faq">FAQ</a>
+</div>
+<div class="flex flex-col gap-sm">
+<h3 class="font-h3 text-h3 text-on-background mb-sm">Contact Us</h3>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body text-body flex items-center gap-2" href="#"><span class="material-symbols-outlined">chat</span> WhatsApp Admin</a>
+<p class="text-on-surface-variant font-body text-body flex items-center gap-2"><span class="material-symbols-outlined">location_on</span> Jl. Gatot Subroto No. 12, Indramayu</p>
+<div class="flex gap-md mt-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">mail</span></a>
+</div>
+</div>
+</div></footer>
+
+
+</body></html>

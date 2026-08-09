@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoElf Admin Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#005236",
+                      "on-tertiary-fixed-variant": "#5f4100",
+                      "tertiary-fixed-dim": "#ffba31",
+                      "primary-fixed-dim": "#8bd6af",
+                      "surface-container": "#ecefe9",
+                      "outline-variant": "#bfc9c1",
+                      "error": "#ba1a1a",
+                      "on-background": "#191d1a",
+                      "tertiary": "#5e4000",
+                      "on-secondary-container": "#3e637d",
+                      "on-tertiary-container": "#ffcf80",
+                      "on-tertiary-fixed": "#271900",
+                      "secondary-container": "#b9dffd",
+                      "secondary": "#3d627c",
+                      "surface-dim": "#d8dbd6",
+                      "surface-container-highest": "#e0e3de",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#1c6b4b",
+                      "primary": "#005135",
+                      "on-secondary-fixed": "#001e2f",
+                      "on-secondary": "#ffffff",
+                      "surface": "#f7faf5",
+                      "inverse-surface": "#2d312e",
+                      "primary-container": "#1b6a4a",
+                      "tertiary-container": "#7c5600",
+                      "outline": "#6f7a72",
+                      "on-secondary-fixed-variant": "#244a64",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed": "#ffdeab",
+                      "on-primary-container": "#9be7bf",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#002113",
+                      "surface-bright": "#f7faf5",
+                      "background": "#f7faf5",
+                      "error-container": "#ffdad6",
+                      "primary-fixed": "#a6f3ca",
+                      "inverse-on-surface": "#eff2ec",
+                      "surface-container-high": "#e6e9e4",
+                      "secondary-fixed": "#c9e6ff",
+                      "on-surface": "#191d1a",
+                      "surface-variant": "#e0e3de",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-low": "#f1f4ef",
+                      "on-surface-variant": "#3f4943",
+                      "secondary-fixed-dim": "#a6cbe9",
+                      "inverse-primary": "#8bd6af"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "xl": "48px",
+                      "margin-desktop": "32px",
+                      "md": "16px",
+                      "base": "4px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "h1-mobile": ["Inter"],
+                      "body": ["Inter"],
+                      "caption": ["Inter"],
+                      "h1": ["Inter"],
+                      "h2": ["Inter"],
+                      "data-display": ["Inter"],
+                      "h3": ["Inter"]
+              },
+              "fontSize": {
+                      "h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "body": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "h1": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "h2": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "data-display": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "h3": ["18px", {"lineHeight": "24px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        /* Level 1 Shadow */
+        .elevation-1 {
+            box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.04);
+            border: 1px solid #DBE0DC;
+        }
+        /* Material 3 Outlined Input styles */
+        .m3-input-container {
+            position: relative;
+            margin-top: 8px;
+        }
+        .m3-input {
+            width: 100%;
+            padding: 16px 16px;
+            border: 1px solid #6f7a72; /* outline */
+            border-radius: 12px;
+            background-color: transparent;
+            color: #191d1a; /* on-surface */
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .m3-input:focus {
+            border-color: #005135; /* primary */
+            border-width: 2px;
+            padding: 15px 15px; /* adjust for border width */
+        }
+        .m3-label {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #f7faf5; /* background */
+            padding: 0 4px;
+            color: #3f4943; /* on-surface-variant */
+            transition: all 0.2s ease-out;
+            pointer-events: none;
+        }
+        .m3-input:focus + .m3-label,
+        .m3-input:not(:placeholder-shown) + .m3-label {
+            top: 0;
+            font-size: 12px;
+            color: #005135; /* primary */
+        }
+        .m3-input:not(:placeholder-shown):not(:focus) + .m3-label {
+             color: #3f4943;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex items-center justify-center p-margin-desktop font-body text-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- Login Card -->
+<main class="w-full max-w-[420px] bg-surface rounded-xl elevation-1 p-xl flex flex-col gap-lg relative overflow-hidden">
+<!-- Header -->
+<header class="flex flex-col items-center gap-sm mb-sm text-center">
+<div class="w-16 h-16 rounded-lg bg-surface-container-high flex items-center justify-center mb-sm"><img alt="GoElf Transportation Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLvaPAuVpfrzA4dTrRMu9oAxRSVVp5FSImIEHrX-3VgWJrnjuHagAmzhxvgKBLXRzxbKlLP9TWkBmlmnK-xp2h_2ZdHTVzzPc4vgWEKyklmAbqACEVsgtYB8-pmc1gVMq5U10NkJlCfSJtn0XbAtBpnRjgrfHibe5PeyJ5XG7HQK-lo3YCxC8-WZN08vqbqapGtodKb21tRwWHKjjsmxuug18VpS0UcT0hWPnl-nx0rq9sLnU68MVO6BIReL"/></div>
+<h2 class="font-h3 text-h3 text-on-surface-variant">Login Admin</h2>
+</header>
+<!-- Hidden Error Message -->
+<div class="hidden bg-error-container text-on-error-container px-md py-sm rounded-lg font-caption text-caption flex items-center gap-sm" id="error-message">
+<span class="material-symbols-outlined text-error text-sm">error</span>
+            Invalid credentials. Please try again.
+        </div>
+<!-- Form -->
+<form class="flex flex-col gap-lg" onsubmit="event.preventDefault(); showError();">
+<div class="flex flex-col gap-md">
+<!-- Email Input -->
+<div class="m3-input-container">
+<input autocomplete="email" class="m3-input font-body text-body" id="email" placeholder=" " required="" type="email"/>
+<label class="m3-label font-body text-body" for="email">Email Address</label>
+</div>
+<!-- Password Input -->
+<div class="m3-input-container">
+<input autocomplete="current-password" class="m3-input font-body text-body" id="password" placeholder=" " required="" type="password"/>
+<label class="m3-label font-body text-body" for="password">Password</label>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-primary transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="visibility-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-md mt-sm">
+<button class="w-full bg-primary-container text-on-primary-container py-md px-lg rounded-full font-h3 text-h3 hover:bg-primary hover:text-on-primary active:scale-[0.97] transition-all duration-150 flex justify-center items-center gap-sm" type="submit">
+                    Masuk
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</form>
+</main>
+<script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const icon = document.getElementById('visibility-icon');
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                input.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        }
+
+        function showError() {
+            // Simulated error for demonstration
+            const errorDiv = document.getElementById('error-message');
+            errorDiv.classList.remove('hidden');
+            errorDiv.classList.add('animate-pulse');
+            setTimeout(() => errorDiv.classList.remove('animate-pulse'), 1200);
+        }
+    </script>
+</body></html>

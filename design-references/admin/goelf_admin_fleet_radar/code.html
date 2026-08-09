@@ -1,0 +1,414 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GoElf Admin - Fleet Radar</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-primary-fixed-variant": "#005236",
+                      "on-tertiary-fixed-variant": "#5f4100",
+                      "tertiary-fixed-dim": "#ffba31",
+                      "primary-fixed-dim": "#8bd6af",
+                      "surface-container": "#ecefe9",
+                      "outline-variant": "#bfc9c1",
+                      "error": "#ba1a1a",
+                      "on-background": "#191d1a",
+                      "tertiary": "#5e4000",
+                      "on-secondary-container": "#3e637d",
+                      "on-tertiary-container": "#ffcf80",
+                      "on-tertiary-fixed": "#271900",
+                      "secondary-container": "#b9dffd",
+                      "secondary": "#3d627c",
+                      "surface-dim": "#d8dbd6",
+                      "surface-container-highest": "#e0e3de",
+                      "on-error-container": "#93000a",
+                      "surface-tint": "#1c6b4b",
+                      "primary": "#005135",
+                      "on-secondary-fixed": "#001e2f",
+                      "on-secondary": "#ffffff",
+                      "surface": "#f7faf5",
+                      "inverse-surface": "#2d312e",
+                      "primary-container": "#1b6a4a",
+                      "tertiary-container": "#7c5600",
+                      "outline": "#6f7a72",
+                      "on-secondary-fixed-variant": "#244a64",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed": "#ffdeab",
+                      "on-primary-container": "#9be7bf",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "on-primary-fixed": "#002113",
+                      "surface-bright": "#f7faf5",
+                      "background": "#f7faf5",
+                      "error-container": "#ffdad6",
+                      "primary-fixed": "#a6f3ca",
+                      "inverse-on-surface": "#eff2ec",
+                      "surface-container-high": "#e6e9e4",
+                      "secondary-fixed": "#c9e6ff",
+                      "on-surface": "#191d1a",
+                      "surface-variant": "#e0e3de",
+                      "on-tertiary": "#ffffff",
+                      "surface-container-low": "#f1f4ef",
+                      "on-surface-variant": "#3f4943",
+                      "secondary-fixed-dim": "#a6cbe9",
+                      "inverse-primary": "#8bd6af"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "4px",
+                      "margin-mobile": "16px",
+                      "xl": "48px",
+                      "margin-desktop": "32px",
+                      "md": "16px",
+                      "base": "4px",
+                      "lg": "24px",
+                      "gutter": "16px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "h1-mobile": ["Inter"],
+                      "body": ["Inter"],
+                      "caption": ["Inter"],
+                      "h1": ["Inter"],
+                      "h2": ["Inter"],
+                      "data-display": ["Inter"],
+                      "h3": ["Inter"]
+              },
+              "fontSize": {
+                      "h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "body": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "h1": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "h2": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "data-display": ["22px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "h3": ["18px", {"lineHeight": "24px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Hide scrollbar for clean UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d8dbd6;
+            border-radius: 9999px;
+        }
+        
+        /* Map Marker Path Animation */
+        .dash-line {
+            stroke-dasharray: 6 6;
+            animation: dash 20s linear infinite;
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: -100; }
+        }
+        
+        /* Subdued styling to counter w-full ml-64 overflow issue mathematically */
+        .header-width-fix {
+            width: calc(100% - 16rem);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body text-body m-0 p-0 overflow-hidden flex">
+<!-- SideNavBar (JSON Component) -->
+<nav class="bg-surface-container-low dark:bg-surface-container-lowest border-r border-outline-variant dark:border-outline h-screen w-64 fixed left-0 top-0 flex flex-col p-md z-50">
+<!-- Brand Header -->
+<div class="flex items-center gap-sm mb-lg px-xs"><img src="https://lh3.googleusercontent.com/aida/AP1WRLvaPAuVpfrzA4dTrRMu9oAxRSVVp5FSImIEHrX-3VgWJrnjuHagAmzhxvgKBLXRzxbKlLP9TWkBmlmnK-xp2h_2ZdHTVzzPc4vgWEKyklmAbqACEVsgtYB8-pmc1gVMq5U10NkJlCfSJtn0XbAtBpnRjgrfHibe5PeyJ5XG7HQK-lo3YCxC8-WZN08vqbqapGtodKb21tRwWHKjjsmxuug18VpS0UcT0hWPnl-nx0rq9sLnU68MVO6BIReL" alt="GoElf Transportation Logo" class="h-12 w-auto object-contain"></div>
+<!-- Navigation Links -->
+<div class="flex flex-col gap-xs flex-1">
+<!-- Active Tab: Radar -->
+<a class="flex items-center gap-sm px-md py-sm bg-primary-container text-on-primary-container rounded-lg active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="radar">radar</span>
+<span class="font-body text-body font-bold">Radar</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="conveyor_belt">conveyor_belt</span>
+<span class="font-body text-body">Dispatcher</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="person_pin_circle">person_pin_circle</span>
+<span class="font-body text-body">Driver</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-body text-body">Tarif</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-body text-body">Ledger</span>
+</a>
+</div>
+<!-- Footer / Bottom Links -->
+<div class="flex flex-col gap-xs mt-auto pt-lg border-t border-outline-variant/30">
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body text-body">Settings</span>
+</a>
+<a class="flex items-center gap-sm px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-body text-body">Help</span>
+</a>
+<button class="flex items-center gap-sm px-md py-sm mt-sm text-error hover:bg-error-container/50 rounded-lg transition-colors active:scale-95 duration-150 w-full text-left">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-body text-body font-bold">Logout</span>
+</button>
+</div>
+</nav>
+<!-- Main Workspace Area -->
+<div class="ml-64 flex-1 flex flex-col h-screen relative">
+<!-- TopAppBar (JSON Component) -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm h-16 sticky top-0 z-40 flex justify-between items-center px-margin-desktop w-full shrink-0">
+<!-- Left Side: Product Name / Context -->
+<div class="flex items-center gap-lg">
+<span class="font-h3 text-h3 font-bold text-primary dark:text-primary-fixed-dim">GoElf Transportation</span>
+<div class="h-6 w-px bg-outline-variant hidden lg:block"></div>
+<!-- Navigation Links / Stats -->
+<nav class="hidden lg:flex items-center gap-lg">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 flex items-center gap-sm active:scale-97 transition-all" href="#">
+                        Active
+                        <span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full font-caption text-caption">12</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-sm active:scale-97 transition-all" href="#">
+                        Idle
+                        <span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-full font-caption text-caption">5</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-sm active:scale-97 transition-all" href="#">
+                        SOS
+                        <span class="bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-caption text-caption font-bold">1</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-sm active:scale-97 transition-all" href="#">
+                        Orders
+                        <span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full font-caption text-caption">3</span>
+</a>
+</nav>
+</div>
+<!-- Right Side: Search & Actions -->
+<div class="flex items-center gap-md">
+<!-- Search on left of actions as per JSON "search_bar": "on_left" -->
+<div class="relative hidden md:block w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" style="font-size: 20px;">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-highest border-none rounded-full font-body text-body text-on-surface focus:ring-2 focus:ring-primary focus:outline-none transition-shadow" placeholder="Search plates, drivers..." type="text">
+</div>
+<div class="flex items-center gap-xs">
+<button class="hover:bg-surface-variant/50 dark:hover:bg-inverse-surface rounded-full p-2 active:scale-97 transition-all text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-surface-variant/50 dark:hover:bg-inverse-surface rounded-full p-2 active:scale-97 transition-all text-primary">
+<span class="material-symbols-outlined icon-fill" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area (Map + ListPanel) -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Side ListPanel (High-end Bento Grid approach instead of standard list) -->
+<aside class="w-80 bg-surface border-r border-outline-variant flex flex-col shrink-0 z-10 shadow-[4px_0_12px_rgba(0,0,0,0.02)]">
+<!-- Filters -->
+<div class="p-md border-b border-outline-variant bg-surface-container-lowest">
+<h2 class="font-h3 text-h3 text-on-surface mb-sm">Fleet Status</h2>
+<div class="flex gap-xs overflow-x-auto pb-1">
+<button class="px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container font-caption text-caption font-bold border border-transparent whitespace-nowrap">All (18)</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-highest font-caption text-caption border border-outline-variant whitespace-nowrap transition-colors">Active</button>
+<button class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:bg-surface-container-highest font-caption text-caption border border-outline-variant whitespace-nowrap transition-colors">Idle</button>
+</div>
+</div>
+<!-- Vehicle List -->
+<div class="flex-1 overflow-y-auto p-sm space-y-sm bg-surface-container-lowest">
+<!-- SOS Card (Bento Style) -->
+<div class="bg-error-container/20 border border-error/30 rounded-xl p-sm cursor-pointer hover:shadow-[0_4px_12px_rgba(186,26,26,0.08)] transition-all">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-xs">
+<span class="relative flex h-3 w-3">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-error"></span>
+</span>
+<span class="font-h3 text-h3 text-error">E 6421</span>
+</div>
+<span class="font-caption text-caption text-error font-bold bg-error-container px-2 py-0.5 rounded-sm">SOS</span>
+</div>
+<div class="grid grid-cols-2 gap-xs">
+<div class="bg-surface rounded-lg p-2 border border-error/10">
+<p class="font-caption text-caption text-on-surface-variant">Driver</p>
+<p class="font-body text-body font-bold text-on-surface truncate">Budi H.</p>
+</div>
+<div class="bg-surface rounded-lg p-2 border border-error/10">
+<p class="font-caption text-caption text-on-surface-variant">Updated</p>
+<p class="font-body text-body font-bold text-on-surface truncate">46s ago</p>
+</div>
+</div>
+</div>
+<!-- Active Card 1 -->
+<div class="bg-surface border border-outline-variant rounded-xl p-sm cursor-pointer hover:shadow-[0_4px_12px_rgba(27,106,74,0.08)] hover:border-primary-container transition-all group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-h3 text-h3 text-on-surface group-hover:text-primary transition-colors">E 8892</span>
+</div>
+<span class="font-caption text-caption text-primary bg-primary-container/20 px-2 py-0.5 rounded-sm">En route</span>
+</div>
+<div class="grid grid-cols-2 gap-xs">
+<div class="bg-surface-container-low rounded-lg p-2">
+<p class="font-caption text-caption text-on-surface-variant">Driver</p>
+<p class="font-body text-body font-bold text-on-surface truncate">Anton</p>
+</div>
+<div class="bg-surface-container-low rounded-lg p-2">
+<p class="font-caption text-caption text-on-surface-variant">Updated</p>
+<p class="font-body text-body font-bold text-on-surface truncate">2m ago</p>
+</div>
+</div>
+</div>
+<!-- Active Card 2 -->
+<div class="bg-surface border border-outline-variant rounded-xl p-sm cursor-pointer hover:shadow-[0_4px_12px_rgba(27,106,74,0.08)] hover:border-primary-container transition-all group">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center gap-xs">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-h3 text-h3 text-on-surface group-hover:text-primary transition-colors">E 1120</span>
+</div>
+<span class="font-caption text-caption text-primary bg-primary-container/20 px-2 py-0.5 rounded-sm">En route</span>
+</div>
+<div class="flex items-center gap-sm bg-surface-container-low rounded-lg p-2">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">route</span>
+<div class="flex-1 overflow-hidden">
+<p class="font-caption text-caption text-on-surface-variant truncate">Cirebon → Indramayu</p>
+</div>
+</div>
+</div>
+<!-- Idle Card -->
+<div class="bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-sm cursor-pointer hover:bg-surface-container-low transition-all">
+<div class="flex justify-between items-center mb-1">
+<div class="flex items-center gap-xs opacity-70">
+<span class="w-3 h-3 rounded-full bg-outline"></span>
+<span class="font-h3 text-h3 text-on-surface">E 5531</span>
+</div>
+<span class="font-caption text-caption text-outline px-2 py-0.5 rounded-sm">Idle</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant opacity-70">Parked • Depot Indramayu</p>
+</div>
+</div>
+</aside>
+<!-- Interactive Map Area -->
+<section class="flex-1 relative bg-surface-container-low overflow-hidden">
+<!-- Mapbox Style Light Map Placeholder -->
+<div class="absolute inset-0 w-full h-full bg-cover bg-center" data-alt="A clean, highly detailed light-themed digital map interface showing the Indramayu, West Java region. The map uses a minimalist corporate aesthetic with subtle gray and soft white tones for landmasses, thin precise lines for major roadways, and soft pastel blues for water bodies. The design is data-heavy yet uncluttered, evoking a professional logistics dashboard. Lighting is flat and digital, perfectly suited for a light-mode UI background without obscuring foreground elements." data-location="Indramayu, West Java, Indonesia" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4tIgrEcnDwSW___BQGSrHjfq99hqAY5CRYNPCEZ5zu_UM1UcDKjzRVTwjEz94TOeZ2eNNEy9mLdxv8E00HhozpzIc5yE6suihjN0yQMnSXn4WZzoyj68L2QOmh5g07BfZ20toZ5dgeztFx8cpfsVpP4xhwnuNti0fhst6YVKxiyc6GFmBVFXpMGLsf5kNVHDl59XaZGdtEg5QxMkqSpvSNWZVDkTh4Uh2QsIcnhhOKWUV8CrQLV6nBw')">
+</div>
+<!-- Subtle Grid overlay to enhance technical feel -->
+<div class="absolute inset-0 pointer-events-none opacity-[0.03]" style="background-image: linear-gradient(#005135 1px, transparent 1px), linear-gradient(90deg, #005135 1px, transparent 1px); background-size: 40px 40px;"></div>
+<!-- Route Line SVG for Active Marker -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-10" preserveAspectRatio="none" viewBox="0 0 1000 1000">
+<!-- Example curved route -->
+<path class="dash-line opacity-60" d="M 400 600 C 450 500, 500 450, 600 400" fill="none" stroke="#1b6a4a" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<!-- MARKERS LAYER -->
+<div class="absolute inset-0 z-20">
+<!-- Idle Marker -->
+<div class="absolute top-[60%] left-[30%] -translate-x-1/2 -translate-y-1/2 cursor-pointer group">
+<div class="bg-surface border-2 border-outline rounded-full w-10 h-10 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-outline" style="font-size: 20px;">local_shipping</span>
+</div>
+</div>
+<!-- Active Marker (E 8892) -->
+<div class="absolute top-[40%] left-[60%] -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-30">
+<div class="bg-primary-container text-on-primary-container rounded-full w-12 h-12 flex items-center justify-center shadow-[0_4px_12px_rgba(27,106,74,0.3)] ring-4 ring-primary/20 group-hover:scale-110 transition-transform relative">
+<span class="material-symbols-outlined icon-fill" style="font-size: 24px;">local_shipping</span>
+<!-- Direction indicator -->
+<div class="absolute -top-1 -right-1 bg-surface rounded-full border border-primary-container p-0.5">
+<span class="material-symbols-outlined text-primary" style="font-size: 12px; transform: rotate(45deg);">navigation</span>
+</div>
+</div>
+<!-- Floating Info Card (Glassmorphism inspired, Level 3 Elevation) -->
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-56 bg-surface/95 backdrop-blur-md rounded-xl border border-outline-variant shadow-[0_12px_24px_rgba(0,0,0,0.08)] p-sm pointer-events-auto opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+<div class="flex items-center justify-between mb-1">
+<span class="font-h3 text-h3 text-primary">E 8892</span>
+<span class="font-caption text-caption text-primary bg-primary-container/10 px-1.5 py-0.5 rounded">En route</span>
+</div>
+<div class="space-y-1 mb-2">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span class="font-body text-body text-sm">Anton</span>
+</div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">update</span>
+<span class="font-body text-body text-sm">2 mins ago</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary font-body text-body py-1.5 rounded-lg active:scale-97 transition-transform text-sm font-bold">
+                                Lihat
+                            </button>
+<!-- Triangle pointing down -->
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-surface/95 border-b border-r border-outline-variant transform rotate-45 backdrop-blur-md"></div>
+</div>
+</div>
+<!-- SOS Marker & Popup -->
+<div class="absolute top-[25%] left-[45%] -translate-x-1/2 -translate-y-1/2 z-40">
+<!-- Pulsing Circle -->
+<div class="relative flex h-14 w-14 items-center justify-center cursor-pointer group">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-error opacity-40"></span>
+<div class="relative inline-flex rounded-full h-10 w-10 bg-error items-center justify-center shadow-[0_4px_16px_rgba(186,26,26,0.4)]">
+<span class="material-symbols-outlined text-on-error icon-fill" style="font-size: 20px;">warning</span>
+</div>
+</div>
+<!-- Permanent Floating Popup (Level 5 Elevation) -->
+<div class="absolute top-1/2 left-full ml-4 -translate-y-1/2 w-72 bg-surface rounded-xl border-l-4 border-l-error border-y border-r border-outline-variant shadow-[0_16px_32px_rgba(186,26,26,0.15)] p-md pointer-events-auto">
+<div class="flex items-start gap-sm mb-3">
+<div class="bg-error-container text-on-error-container p-1.5 rounded-lg shrink-0 mt-0.5">
+<span class="material-symbols-outlined" style="font-size: 18px;">sos</span>
+</div>
+<div>
+<h3 class="font-h3 text-h3 text-on-surface font-bold leading-tight mb-1">🚨 SOS — E 6421</h3>
+<p class="font-body text-body text-sm text-on-surface-variant leading-snug">Sukabon, 46s ago</p>
+</div>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 bg-primary hover:bg-primary-fixed text-on-primary font-body text-body py-2 px-3 rounded-lg active:scale-97 transition-all flex items-center justify-center gap-2 text-sm font-bold shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 16px;">chat</span>
+                                    Hubungi WA
+                                </button>
+<button class="flex-1 bg-transparent border border-primary text-primary hover:bg-primary-container/10 font-body text-body py-2 px-3 rounded-lg active:scale-97 transition-all text-sm font-bold">
+                                    Lihat Task
+                                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Right Controls -->
+<div class="absolute bottom-lg right-lg flex flex-col gap-sm z-30">
+<button class="bg-surface hover:bg-surface-container h-12 w-12 rounded-xl shadow-sm border border-outline-variant flex items-center justify-center text-on-surface-variant active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="bg-surface hover:bg-surface-container h-12 w-12 rounded-xl shadow-sm border border-outline-variant flex items-center justify-center text-on-surface-variant active:scale-95 transition-all">
+<span class="material-symbols-outlined">remove</span>
+</button>
+<button class="bg-surface hover:bg-surface-container h-12 w-12 rounded-xl shadow-sm border border-outline-variant flex items-center justify-center text-primary active:scale-95 transition-all mt-2">
+<span class="material-symbols-outlined icon-fill">my_location</span>
+</button>
+</div>
+</section>
+</main>
+</div>
+
+
+</body></html>

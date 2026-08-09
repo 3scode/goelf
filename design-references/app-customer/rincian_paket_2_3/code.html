@@ -1,0 +1,302 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Rincian &amp; Paket - GoElf</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "tertiary-container": "#904848",
+                "inverse-surface": "#2d312e",
+                "surface-container-high": "#e6e9e4",
+                "tertiary": "#733132",
+                "surface-variant": "#e0e3df",
+                "on-tertiary": "#ffffff",
+                "outline-variant": "#bfc9c1",
+                "secondary-fixed": "#c9e6ff",
+                "on-error-container": "#93000a",
+                "on-error": "#ffffff",
+                "on-secondary-fixed": "#001e2f",
+                "secondary-container": "#b9dffd",
+                "on-tertiary-fixed": "#3c070b",
+                "tertiary-fixed": "#ffdad8",
+                "secondary": "#3d627c",
+                "on-surface-variant": "#3f4943",
+                "inverse-primary": "#8bd6af",
+                "outline": "#6f7a72",
+                "background": "#f7faf5",
+                "primary-fixed-dim": "#8bd6af",
+                "error": "#ba1a1a",
+                "on-tertiary-fixed-variant": "#743233",
+                "on-secondary-container": "#3e637d",
+                "surface-bright": "#f7faf5",
+                "on-background": "#181d1a",
+                "surface-tint": "#1c6b4b",
+                "surface-container-highest": "#e0e3df",
+                "on-secondary-fixed-variant": "#244a64",
+                "surface": "#f7faf5",
+                "inverse-on-surface": "#eef2ed",
+                "on-tertiary-container": "#ffcbc9",
+                "on-primary-container": "#9be7bf",
+                "surface-container": "#ecefea",
+                "surface-container-low": "#f1f4ef",
+                "primary": "#005135",
+                "tertiary-fixed-dim": "#ffb3b1",
+                "on-surface": "#181d1a",
+                "on-primary-fixed-variant": "#005236",
+                "error-container": "#ffdad6",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed": "#002113",
+                "surface-dim": "#d8dbd6",
+                "primary-container": "#1b6a4a",
+                "on-primary": "#ffffff",
+                "primary-fixed": "#a6f3ca",
+                "surface-container-lowest": "#ffffff",
+                "secondary-fixed-dim": "#a6cbe9"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "md": "16px",
+                "margin-mobile": "16px",
+                "xs": "4px",
+                "gutter": "16px",
+                "lg": "24px",
+                "margin-desktop": "24px",
+                "sm": "8px",
+                "base": "8px",
+                "xl": "32px"
+        },
+        "fontFamily": {
+                "caption": [
+                        "Inter"
+                ],
+                "body": [
+                        "Inter"
+                ],
+                "label-lg": [
+                        "Inter"
+                ],
+                "h1-mobile": [
+                        "Inter"
+                ],
+                "h3": [
+                        "Inter"
+                ],
+                "h1": [
+                        "Inter"
+                ],
+                "h2": [
+                        "Inter"
+                ],
+                "currency-display": [
+                        "Inter"
+                ]
+        },
+        "fontSize": {
+                "caption": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-lg": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "h1-mobile": [
+                        "28px",
+                        {
+                                "lineHeight": "36px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "h3": [
+                        "18px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "h1": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "h2": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "currency-display": [
+                        "22px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "800"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col pt-16 pb-24 md:pb-0">
+<!-- TopAppBar (Transactional - Hidden Bottom Nav) -->
+<header class="fixed top-0 w-full bg-surface dark:bg-surface-dim z-50 flex justify-between items-center px-margin-mobile h-16 shadow-[0_1px_2px_rgba(0,0,0,0.05)] md:px-margin-desktop max-w-[1280px] mx-auto left-0 right-0">
+<div class="flex items-center gap-sm">
+<button class="text-on-surface-variant hover:bg-surface-container rounded-full p-2 transition-transform duration-150 scale-95 active:scale-90">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-h2 text-h2-mobile text-primary font-bold tracking-tight">Rincian &amp; Paket</h1>
+</div>
+<div class="text-caption text-on-surface-variant font-medium bg-surface-container px-3 py-1 rounded-full">
+      Step 2/3
+    </div>
+</header>
+<main class="flex-grow w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-lg">
+<!-- Segmented Switch -->
+<div class="bg-surface-container rounded-lg p-1 flex mb-lg">
+<button class="flex-1 py-2 text-center rounded-md font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-variant transition-colors">
+        Non All-In
+      </button>
+<button class="flex-1 py-2 text-center rounded-md font-label-lg text-label-lg bg-primary-container text-on-primary-container shadow-sm transition-colors">
+        All-In
+      </button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Detailed Bill -->
+<section class="lg:col-span-8 space-y-md">
+<div class="bg-surface rounded-xl p-md border border-outline-variant shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-9xl" data-icon="receipt_long">receipt_long</span>
+</div>
+<h2 class="font-h3 text-h3 mb-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="list_alt">list_alt</span>
+             Rincian Biaya
+           </h2>
+<div class="space-y-sm text-body font-body border-b border-outline-variant pb-md mb-md">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Base Rate Elf 19</span>
+<span class="font-medium">Rp 450.000</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant">Jarak 28,4 km x Rp 2.100</span>
+<span class="font-medium">Rp 59.640</span>
+</div>
+<div class="flex justify-between items-center pt-2 font-medium">
+<span class="">Subtotal Sewa</span>
+<span class="">Rp 509.640</span>
+</div>
+</div>
+<div class="space-y-sm text-body font-body border-b border-outline-variant pb-md mb-md text-secondary">
+<div class="flex justify-between items-center">
+<span class="">BBM</span>
+<span class="">+Rp 74.800</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="">Tol (est)</span>
+<span class="">+Rp 46.000</span>
+</div>
+</div>
+<div class="space-y-sm text-body font-body border-b border-outline-variant pb-md mb-md">
+<div class="flex justify-between items-center text-on-surface-variant">
+<span class="">Biaya Layanan (3%)</span>
+<span class="">+Rp 18.913</span>
+</div>
+</div>
+<div class="flex justify-between items-end pt-2">
+<span class="font-h3 text-h3 text-on-background">Total Tagihan</span>
+<span class="font-currency-display text-currency-display text-primary tabular-nums">Rp 649.353</span>
+</div>
+</div>
+<!-- Split Bill Chip -->
+<div class="bg-secondary-container/50 rounded-xl p-md border border-secondary-container flex flex-col sm:flex-row justify-between items-center gap-md">
+<div class="flex items-center gap-3">
+<div class="bg-secondary text-on-secondary w-10 h-10 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-secondary-container">Split Bill (4 Orang)</p>
+<p class="font-h3 text-h3 text-on-background">Rp 162.353<span class="font-body text-body text-on-surface-variant font-normal">/org</span></p>
+</div>
+</div>
+<button class="w-full sm:w-auto bg-green-500 hover:bg-green-600 text-white font-label-lg text-label-lg py-2 px-4 rounded-full flex items-center justify-center gap-2 transition-transform scale-100 active:scale-97">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+            Bagikan ke WhatsApp
+          </button>
+</div>
+</section>
+<!-- Sidebar / Summary (Desktop) -->
+<aside class="lg:col-span-4">
+<div class="bg-surface rounded-xl p-md border border-outline-variant shadow-sm sticky top-24">
+<h3 class="font-h3 text-h3 mb-sm">Kendaraan Pilihan</h3>
+<div class="flex gap-md mb-md">
+<div class="w-16 h-16 bg-surface-variant rounded-md flex items-center justify-center overflow-hidden flex-shrink-0">
+<span class="material-symbols-outlined text-4xl text-outline" data-icon="directions_bus">directions_bus</span>
+</div>
+<div>
+<p class="font-medium text-on-background">Elf Long 19 Seat</p>
+<p class="text-caption font-caption text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-[16px]" data-icon="ac_unit">ac_unit</span> Full AC
+                 </p>
+</div>
+</div>
+<p class="text-caption font-caption text-on-surface-variant mb-md">
+              Pastikan detail rincian biaya sudah sesuai sebelum melanjutkan ke proses pembayaran.
+            </p>
+<div class="hidden md:block">
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary font-label-lg text-label-lg py-3 rounded-full transition-all duration-200 shadow-md scale-100 active:scale-97 flex justify-center items-center gap-2">
+                Lanjut ke Pembayaran
+                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Mobile Fixed Bottom CTA -->
+<div class="md:hidden fixed bottom-0 w-full bg-surface border-t border-outline-variant p-4 z-40 pb-safe shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<button class="w-full bg-primary-container hover:bg-primary text-on-primary-container hover:text-on-primary font-label-lg text-label-lg py-3 rounded-full transition-all duration-200 shadow-md scale-100 active:scale-97 flex justify-center items-center gap-2">
+      Lanjut ke Pembayaran
+      <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+
+
+</body></html>

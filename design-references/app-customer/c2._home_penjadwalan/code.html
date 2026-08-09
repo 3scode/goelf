@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GoElf Driver - Beranda</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed-variant": "#244a64",
+                      "surface-container-highest": "#e0e3df",
+                      "on-tertiary-fixed-variant": "#743233",
+                      "on-tertiary": "#ffffff",
+                      "secondary-container": "#b9dffd",
+                      "primary-fixed": "#a6f3ca",
+                      "on-surface": "#181d1a",
+                      "surface-container": "#ecefea",
+                      "surface-bright": "#f7faf5",
+                      "background": "#f7faf5",
+                      "surface-container-high": "#e6e9e4",
+                      "secondary": "#3d627c",
+                      "tertiary-container": "#904848",
+                      "tertiary-fixed": "#ffdad8",
+                      "on-secondary-container": "#3e637d",
+                      "primary-fixed-dim": "#8bd6af",
+                      "surface-dim": "#d8dbd6",
+                      "tertiary": "#733132",
+                      "surface-tint": "#1c6b4b",
+                      "primary-container": "#1b6a4a",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb3b1",
+                      "on-primary-fixed-variant": "#005236",
+                      "inverse-primary": "#8bd6af",
+                      "outline": "#6f7a72",
+                      "on-tertiary-container": "#ffcbc9",
+                      "inverse-surface": "#2d312e",
+                      "primary": "#005135",
+                      "inverse-on-surface": "#eef2ed",
+                      "error": "#ba1a1a",
+                      "on-primary-container": "#9be7bf",
+                      "surface": "#f7faf5",
+                      "error-container": "#ffdad6",
+                      "on-surface-variant": "#3f4943",
+                      "surface-container-low": "#f1f4ef",
+                      "on-background": "#181d1a",
+                      "surface-container-lowest": "#ffffff",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#bfc9c1",
+                      "secondary-fixed-dim": "#a6cbe9",
+                      "surface-variant": "#e0e3df",
+                      "secondary-fixed": "#c9e6ff",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed": "#002113",
+                      "on-tertiary-fixed": "#3c070b",
+                      "on-secondary-fixed": "#001e2f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "base": "8px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "margin-desktop": "24px",
+                      "gutter": "16px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "currency-display": ["Inter"],
+                      "h3": ["Inter"],
+                      "caption": ["Inter"],
+                      "h1-mobile": ["Inter"],
+                      "h2": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body": ["Inter"],
+                      "h1": ["Inter"]
+              },
+              "fontSize": {
+                      "currency-display": ["22px", {"lineHeight": "28px", "fontWeight": "800"}],
+                      "h3": ["18px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                      "h1-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                      "h2": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                      "body": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "h1": ["32px", {"lineHeight": "40px", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Keyframes for specific animations */
+        @keyframes pulse-sos {
+            0% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(186, 26, 26, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+        .sos-pulse {
+            animation: pulse-sos 2s infinite;
+        }
+
+        /* Material Symbols Outline class requirement */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- DESKTOP NAVIGATION (NavigationDrawer from JSON - Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col fixed inset-y-0 left-0 z-[60] bg-surface shadow-xl h-full w-80 rounded-r-xl transition-transform">
+<div class="p-lg border-b border-surface-variant flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A close up portrait of a professional male driver wearing a neat dark green uniform shirt with a subtle GoElf logo on the chest. He has a friendly, reliable expression. The lighting is soft and bright, creating a clean, modern corporate aesthetic against a neutral light grey background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_QgJ70CT4FEwJgMRvt8EHAEZtNGL3TMiY5It9CchUKjwCeahBFozRxnUamiFyUr1RBGa_gUrOwtnNFxje6oUn7vcgbKGzLlhjIUndFrt_32iHVLZH8uus2bGq7Dw9u62DvVTYcfM05VJQXhDw1soCSAiKWWKf5dzUHphxv25hdgyw3Y3spWRK9DzHpMNMsFJnJJm1qVmYKxsbirqEfCROUirpQa4U_2-OZEdiA_ktG_5YjzqUyQQP"/>
+</div>
+<div>
+<h2 class="font-h3 text-h3 text-on-surface">Budi Santoso</h2>
+<p class="font-caption text-caption text-on-surface-variant">ID Driver: ELF-8829</p>
+<div class="flex items-center gap-xs mt-xs">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-caption text-caption text-primary">Status: Aktif</span>
+</div>
+</div>
+</div>
+<nav class="flex-1 py-md overflow-y-auto">
+<!-- Active Tab: Dashboard (maps to Beranda intent) -->
+<a class="flex items-center gap-md bg-secondary-container text-on-secondary-container font-bold rounded-lg m-2 p-3 scale-[0.98] transition-transform font-body text-body" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg m-2 p-3 font-body text-body" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span>Pesan</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg m-2 p-3 font-body text-body" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Bantuan</span>
+</a>
+<a class="flex items-center gap-md text-on-surface-variant hover:bg-surface-container-high transition-colors rounded-lg m-2 p-3 font-body text-body" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+<div class="p-md mt-auto">
+<a class="flex items-center gap-md text-error hover:bg-error-container hover:text-on-error-container transition-colors rounded-lg p-3 font-body text-body" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Keluar</span>
+</a>
+</div>
+</aside>
+<!-- MAIN CONTENT AREA -->
+<div class="flex-1 flex flex-col h-full md:ml-80 overflow-y-auto">
+<!-- TOP APP BAR (from JSON) -->
+<header class="fixed top-0 left-0 md:left-80 right-0 z-40 bg-surface shadow-sm h-16 flex items-center justify-between px-margin-mobile md:px-margin-desktop transition-all">
+<div class="flex items-center gap-sm">
+<!-- Mobile Logo / Title -->
+<h1 class="font-h2 text-h2-mobile md:text-h2 text-primary font-bold tracking-tight">GoElf Driver</h1>
+</div>
+<div class="flex items-center gap-md">
+<!-- Date Display (Hidden on very small screens, visible otherwise) -->
+<div class="hidden sm:flex items-center gap-xs text-on-surface-variant font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span id="current-date">24 Okt 2023</span>
+</div>
+<!-- Balance Chip (Requested) -->
+<div class="bg-primary-container text-on-primary-container px-3 py-1 rounded-full flex items-center gap-xs font-label-lg text-label-lg whitespace-nowrap shadow-sm">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+<span>Saldo: Rp 200.000</span>
+</div>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CANVAS -->
+<main class="flex-1 pt-20 pb-28 md:pb-lg px-margin-mobile md:px-margin-desktop max-w-[1280px] w-full mx-auto">
+<!-- Context Row: Date (Mobile) & GPS Status -->
+<div class="flex items-center justify-between mb-md">
+<div class="sm:hidden flex items-center gap-xs text-on-surface-variant font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>24 Okt 2023</span>
+</div>
+<!-- GPS Status Indicator -->
+<div class="flex items-center gap-xs bg-surface-container-low text-primary px-3 py-1 rounded-lg shadow-sm border border-outline-variant/30 ml-auto">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-caption text-caption font-medium">GPS jalan ✓</span>
+</div>
+</div>
+<!-- TODAY'S MAIN TASK CARD (High-End Bento Style) -->
+<section class="mb-lg">
+<h2 class="font-h3 text-h3 text-on-surface mb-sm flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">local_activity</span>
+                    Tugas Hari Ini
+                </h2>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-surface-container hover:shadow-md transition-shadow duration-300 overflow-hidden group">
+<!-- Top Section with subtle gradient -->
+<div class="bg-gradient-to-r from-surface-container-low to-surface-container-lowest p-md border-b border-surface-container">
+<div class="flex justify-between items-start mb-sm">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-1 rounded font-caption text-caption font-bold tracking-wide uppercase">Elf Long</span>
+<span class="font-h3 text-h3 text-primary flex items-center gap-xs">
+<span class="material-symbols-outlined">schedule</span>
+                                08:00 WIB
+                            </span>
+</div>
+<!-- Route Layout -->
+<div class="flex items-center gap-md py-sm">
+<div class="flex flex-col items-center">
+<div class="w-3 h-3 rounded-full border-2 border-primary bg-surface"></div>
+<div class="w-0.5 h-8 bg-surface-variant my-1"></div>
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+</div>
+<div class="flex flex-col gap-4">
+<div>
+<h4 class="font-body text-body font-bold text-on-surface">Indramayu</h4>
+<p class="font-caption text-caption text-on-surface-variant">Pool GoElf Indramayu</p>
+</div>
+<div>
+<h4 class="font-body text-body font-bold text-on-surface">Bandung</h4>
+<p class="font-caption text-caption text-on-surface-variant">Terminal Pasteur</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Section -->
+<div class="p-md bg-surface flex flex-col sm:flex-row justify-between items-center gap-md">
+<div class="flex items-center gap-md w-full sm:w-auto">
+<div class="flex items-center gap-xs text-on-surface-variant font-label-lg text-label-lg">
+<span class="material-symbols-outlined">groups</span>
+<span>12 Penumpang</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant font-label-lg text-label-lg">
+<span class="material-symbols-outlined">pin_drop</span>
+<span>3 Titik Jemput</span>
+</div>
+</div>
+<div class="flex items-center gap-sm w-full sm:w-auto">
+<button class="flex-1 sm:flex-none px-6 py-2 rounded-full border border-secondary text-secondary font-label-lg text-label-lg hover:bg-surface-variant transition-colors active:scale-95 duration-150">
+                                Detail
+                            </button>
+<button class="flex-1 sm:flex-none px-6 py-2 rounded-full bg-primary-container text-on-primary-container font-label-lg text-label-lg font-bold hover:brightness-95 transition-all active:scale-95 duration-150 shadow-sm group-hover:shadow flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined">play_arrow</span>
+                                Mulai
+                            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- WEEKLY TASK LIST (Glassmorphism inspired cards) -->
+<section>
+<h2 class="font-h3 text-h3 text-on-surface mb-md flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary">calendar_month</span>
+                    Jadwal Minggu Ini
+                </h2>
+<div class="flex flex-col gap-sm">
+<!-- Completed Item -->
+<div class="bg-surface-container-lowest/80 backdrop-blur-sm rounded-lg p-sm md:p-md shadow-sm border border-surface-container flex items-center justify-between opacity-75">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-surface-variant flex items-center justify-center text-on-surface-variant">
+<span class="font-body text-body font-bold">23</span>
+</div>
+<div>
+<p class="font-body text-body font-medium text-on-surface">Indramayu <span class="material-symbols-outlined text-[16px] align-middle">arrow_right_alt</span> Cirebon</p>
+<p class="font-caption text-caption text-on-surface-variant">Kemarin, 14:00 WIB</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-surface-variant text-on-surface-variant rounded text-[10px] font-bold tracking-wide uppercase">Selesai</span>
+</div>
+<!-- Assigned Item 1 (Tomorrow) -->
+<div class="bg-surface-container-lowest rounded-lg p-sm md:p-md shadow-sm border border-surface-container flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="font-body text-body font-bold">25</span>
+</div>
+<div>
+<p class="font-body text-body font-medium text-on-surface">Bandung <span class="material-symbols-outlined text-[16px] align-middle">arrow_right_alt</span> Indramayu</p>
+<p class="font-caption text-caption text-on-surface-variant">Besok, 09:00 WIB</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface rounded text-[10px] font-bold tracking-wide uppercase">Ditugaskan</span>
+</div>
+<!-- Assigned Item 2 -->
+<div class="bg-surface-container-lowest rounded-lg p-sm md:p-md shadow-sm border border-surface-container flex items-center justify-between hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="font-body text-body font-bold">26</span>
+</div>
+<div>
+<p class="font-body text-body font-medium text-on-surface">Indramayu <span class="material-symbols-outlined text-[16px] align-middle">arrow_right_alt</span> Jakarta</p>
+<p class="font-caption text-caption text-on-surface-variant">Lusa, 05:00 WIB</p>
+</div>
+</div>
+<span class="px-2 py-1 bg-surface-container-high text-on-surface rounded text-[10px] font-bold tracking-wide uppercase">Ditugaskan</span>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- SOS FAB (Floating Action Button) -->
+<!-- Positioned above bottom nav on mobile, absolute bottom right on desktop -->
+<button class="fixed z-50 bottom-[88px] right-4 md:bottom-8 md:right-8 w-14 h-14 bg-error text-on-error rounded-full shadow-lg flex items-center justify-center sos-pulse hover:bg-on-error-container transition-colors active:scale-95">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</button>
+<!-- BOTTOM NAV BAR (from JSON - Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-safe bg-surface border-t border-outline-variant shadow-lg rounded-t-xl">
+<!-- Active Tab: Beranda -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-lg text-label-lg font-bold text-[10px] mt-1 hidden">Beranda</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span class="font-label-lg text-label-lg text-[10px] mt-1">Tugas</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-lg text-label-lg text-[10px] mt-1">Riwayat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-lg text-label-lg text-[10px] mt-1">Akun</span>
+</a>
+</nav>
+<script>
+        // Simple script to set current date dynamically for realism
+        const dateElements = document.querySelectorAll('#current-date, .sm\\:hidden span:last-child');
+        const options = { day: 'numeric', month: 'short', year: 'numeric' };
+        const today = new Date().toLocaleDateString('id-ID', options);
+        dateElements.forEach(el => {
+            if(el.id === 'current-date') el.textContent = today;
+            if(!el.id) el.textContent = today; // the mobile one
+        });
+    </script>
+</body></html>

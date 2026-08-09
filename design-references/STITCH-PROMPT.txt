@@ -1,0 +1,228 @@
+# BAG 5: GOOGLE STITCH PROMPT
+
+```
+=== GOOGLE STITCH PROMPT ===
+(Copy and paste this into stitch.withgoogle.com)
+
+## PROJECT OVERVIEW
+GoElf — platform transportasi & sewa Elf rombongan lokal (Indramayu).
+4 produk dalam satu ekosistem:
+- PUBLIC (Web): landing + download APK + FAQ
+- CUSTOMER APP (Flutter, Mobile): booking multi-titik, harga otomatis, Mayar payment, live tracking
+- DRIVER APP (Flutter, Mobile): eksekusi tugas, cash settlement, saldo deposit, SOS
+- ADMIN DASHBOARD (Next.js, Desktop): radar armada, dispatcher, tarif, driver, ledger
+
+Semua Bahasa Indonesia, uang format Rp, Material Design 3.
+
+## UNIQUE VALUE PROPOSITION
+"Travel rombongan no-ribet & transparan — harga langsung kelihatan sendiri, cash friendly, tracking live."
+→ Setiap layar yang menampilkan uang harus punya rincian yang bisa dibaca customer (base rate + KM + fee %),
+angka besar tabular "Rp 649.353". Driver & customer diberi kejelasan: status selalu ditulis teks (bukan warna saja).
+
+## PLATFORM & CANVASSurface
+- Landing: desktop 1440px (preview 390 mobile)
+- Customer App: mobile 390x844, bottom nav, thumb zone
+- Driver App: mobile 390x844, tombol minimal 56px, kontras tinggi
+- Admin: desktop 1440px, sidebar 240px, dense
+
+## DESIGN SYSTEM (M3)
+- Primary #10B6A4A, on-primary #FFFFFF, primary-hover #155531
+- Secondary #395E78, Background #F7F8F5, Surface #FFFFFF, Text #1B1F1C/#5D605E
+- Error #BA1A1A, Warning #E5A200, Success #1B6A4A, Border #DBE0DC
+- Dark: bg #141C17 surface #22342A text #DDE4DF
+- Type: Inter; H1 32/700, H2 24/700, H3 18/700, body 16/400, capt 12; angka 22/800 tabular-nums
+- Shape: radius 8/12/20/999; elevation [1,3,5]; ikon Material outline 24
+- Skeleton shimmer & pulse; setiap load state punya placeholder
+- Animasi khas: count-up angka uang, live pulse dot (1.2s), map marker interpolasi, press scale 0.97, card lift
+
+## GLOBAL PATTERN (berlaku di semua screen)
+Setiap screen punya 5 state: Default / Loading (skeleton) / Empty (ilustrasi + CTA) / Error (pesan + Retry) / Success (toast atau sheet).
+Baik untuk Bill/Cash - beri rasa visual.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## PART A — PUBLIC (WEB) — Landing: 4 bagian dalam satu halaman
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+### A1. HERO & NAVBAR
+- Navbar sticky (blur): logo → Fitur | Cara Pesan | FAQ | tombol "Unduh APK" (primary) 
+- Hero: H1 "Sewa Elf Rombongan, No Ribet" + sub "Booking sendiri, harga transparan, bayang DP/Lunas, pantau armada live."
+- 2 tombol: [Unduh APK Customer] [Unduh APK Driver] (outlined secondary) + note Android
+- Kanan: ilustrasi (mockup HP) menampilkan halaman Live Tracking — map + progress "4 titik" + "LIVE" pulse
+- Trust Stripe: "Harga Transparan" • "Dengan Driver" • "Tracking Real-time" • "Lokal Indramayu"
+- State: loading = skeleton logo + hero blocks; error = tombol WA (unduh gagal)
+
+### A2. FEATURES & CARA PESAN
+- 3 cards: "Harga Langsung Kelihatan" (icon receipt/dollar — breakdown features), "Bayar DP atau Lunas" (QRIS), "Pantau Posisi Armada" (map pin + live)
+- Steps 1-4: Unduh APK → Google Login → Isi Titik Jalan & Tanggal → Bayar / Cash → Live Tracking
+- CTA card: "Ada pertanyaan? Chat Admin" → WA button besar
+
+### A3. DOWNLOAD & FAQ + FOOTER
+- Section Download: 2 kartu besar: "© Customer" (feature list + APK) & "© Driver" — masing versi & ukuran, tombol download + hint "install manual — izinkan sumber tidak kenal"
+- FAQ akordeon 4-6 pertanyaan (minimal: cara bayar, semua driver?, area, bahasa)
+- Footer: deskripsi GoElf, kontak (WA, alamat pool Indramayu, sosial)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## PART B — CUSTOMER APP (Flutter Mobile, 8 layar)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+### B1. Splash + Login Google
+- Center: logo GoElf (pulse 3s), sku "Travel rompongan engga ribet", tombol besar "Masuk dengan Google" (icon G, berwarna)
+- Loading (connecting), error snackbar "Gagal masuk — coba lagi", success → Home
+
+### B2. Home Customer
+- AppBar: "Halo, Nama Kamu" + bell; Badge tidak ada notifikasi
+- Trip Aktif Card (render bila ada): mini map + route line + pulsing live dot, "Sedang berjalan • Titik 2/4", ETA, tombol "Buka Tracking"
+- CTA: tombol besar persegi "Pesan Elf Rombongan" (FAB bottom full)
+- Riwayat ringkas (2-3): tanggal chip + rute "Indramayu → Bandung" + status badge
+- States: empty ("Belum ada perjalanan" + CTA) / loading (skeleton) / error (Retry)
+
+### B3. Pilih Titik (Step 1/3)
+- Stepper: ● step 1 ● 2 ○ 3
+- Fields: [📍 Pickup] → [＋ Tambah Waypoint (max. 4)] → [⚑ Dropoff]
+   Masing-masing autocompletion Google Places + drag/reorder + hapus X
+- Map mini preview bawah: polyline langsung tergambar saat titik valid + angka total km chip "28,4 km"
+- Pilih Tanggal (chip) & Jam (chip, intervalnya jam gg)
+- CTA disabled BUKAN valid (belum pickup+dropoff) → "Lanjut"
+
+### B4. Rincian & Paket (Step 2/3)
+- Switch paket (segment): [Non All-In] "BBM/tol/Parkir dibayar mandotrasi" vs [All-In] "Semua di app, di jalan Rp 0"
+- Rincian (1 kolom):
+  Base Rate Elf 19: Rp 450.000
+  Jarak 28,4 km × Rp 2.100: Rp 59.640
+  Subtotal Sewa: Rp 509.640
+  BBM (11L × Rp 6.800): +Rp 74.800 (kondisi All-In)
+  Tol (est): +Rp 46.000 (All-In, toggle)
+  Biaya Layanan (3%): +Rp 18.913
+  ── Total: Rp 649.353 (besar & bold)
+- Split Bill: "4 orang → Rp 162.353/org" chip + tombol [Bagikan ke WhatsApp] → sheet preview teks: (rute, tgl, total, per-org)
+- Tombol "Lanjut ke Pembayaran", state error "Gagal kalkulasi jarak — coba lagi"
+
+### B5. Pembayaran Mayar (Step 3/3)
+- Ringkas atas: rute, tanggal, total besar
+- Pilih Nominal: 2 kartu radio: "DP 30% — Rp 194.806" | "Lunas — Rp 649.353" (border primary saat pilih)
+- Metode: daftar Mayar: QRIS (icon QR), Virtual Account (bank), E-Wallet (icon dombar)
+- CTA: [Bayar Via Mayar] → webview payment (loading top, status live)
+- SUCCESS sheet: anim check + booking ID #G-2523 + aksi [Bagikan di WA] [Lihat Tracking]
+- ERROR sheet: "Pembayaran gagal" + [Ulangi] | [Ubah Metode] + link kecil "Atau bayar cash ke driver"
+
+### B6. Live Tracking (Detail Trip)
+- Map penuh: rute polyline + marker start/stop + marker driver (icon Elf + Nama&Plat + pulse live)
+- Progress stepper bottom: [✓] [●] [●] [○] — dari titik pickup sampai tujuan
+- Driver card: avatar + nama + cetak, tombol [Hubungi WA] [Navigasi]
+- Info harga: rincian kecil (subtotal, fee, DP status: "DP lunas" / "Saldo DP belum")
+- Error state: "Posisi arm terputus..." amber strip + retry auto
+- Saat status selesai: card sukses + [Beri rating]
+
+### B7. Riwayat
+- Filter chips: Semua / Berjalan / Selesai / Batal
+- Cards: rute (besar) + tanggal + badge status + total + panah icon
+- Tap card → Landing b5 detail; pull-to-refresh; EMPTY ilustrasi "Belum ada perjalanan"; LOADING skeleton
+
+### B8. Profil
+- Profil: avatar + nama + email, switch grou— Notifikasi ON, Bahasa ID, Bantuan → WA, Tentang (versi), Keluar (confirm red)
+- A11y, count, versi footer
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## PART C — DRIVER APP (Flutter Mobile, 4 layar)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+### C1. Login Driver
+- Layar gelap kontras: logo "Driver GoElf", field HP (+62 prefix besar), Password; tombol 56px
+- Hint: "Akun dibuat admin" + hubung admin
+- Error: snackbar yang jelas (akun nonaktif / salah password), loading spinner, sukses → home
+
+### C2. Home (Penjadwalan)
+- Header: tanggal + chip "Saldo: Rp 200.000 ▸" (hijau; kuning if tipis; merah lock) tap→ saldo
+- (Masa) Task utama paling dekat: jam, rute "Indramayu → Bandung", jumlah titik, [Detail] [Mulai]
+- Urutan hari: task list + status (assigned/in progress/completed) chip
+- GPS active indicator kecil ("GPS jalan ✓")
+- SOS FAB: floating merah besar 56px (dengan pulse ring) di semua layar, bukan di account
+- EMPTY: "Tidak ada tugas hari ini —refresh"; LOADING: skeleton card
+
+### C3. Task Detail (Active)
+- Map: rute + nomor urut titik + posisi sendiri (blue dot GPS)
+- Kontrol step besar (vertical stepper): [Mulai Perjalanan] tiap titik: "Sudah di Titik 1" → OTW → "Sampai Titik 2 dst"
+- Bila payment = CASH dan titik akhir: CTA besar hijau [Terima Pelunasan Cash: Rp 456.000] → Confirm modal:
+  "Terima Rp 456.000 — fee 3% −Rp 13.700 → saldo menjadi Rp 186.300" + [Konfirmasi Terima]
+  → toast sukses + pesanan jadi completed
+- [Navigasi] bottom sheet: Google Maps / Waze
+- GPS error state: strip amber "GPS mati" + retry; SOS mini button
+
+### C4. Saldo Deposit & Setoran
+- HERO card: label, angka besar (count-up), status badge (Aman/Tipis/Perlu Top-Up), line batas lock −Rp 100rb / admin
+- 2 aksi: [Setor Digital] (upload bukti: form uploader + thumbnail + "Kirim") & [Setor Tunai Detail] (langkah: ketemu admin di pool → tanda terima)
+- Riwayat transaksi: item "Potongan" (merah) / "Top-up" (hijau) + mode + tanggal; chip "Menunggu verif"
+- EMPTY: "Belum ada transaksi"; LOCKED: banner full merah − tombol WA admin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+## PART D — ADMIN DASHBOARD (Next.js Desktop, 6 layar)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+### D1. Login
+- Card center 420px: logo admin, email + password, [Masuk], error red
+
+### D2. Fleet Radar
+- Sidebar: logo, Radar (active), Dispatcher, Driver, Tarif, Ledger; bottom "user → logout"
+- Header stat: 🚐 aktif • idle • SOS • 0 pesanan; hint rol real-time
+- Peta full (Mapbox/Google style LIGHT):
+  - Marker Elf: hijau bergerak rute / abu idle / titik • arrow menuju dest
+  - SOS: lingkaran pulsing merah + audio low dan POPUP: "🚨 SOS — E 6421 — Sukabon, 46s" — tombol: [Hubungi WA] [Lihat Task]
+  - Klik marker → info card floating kecil (plat, driver, status, last update, action [Lihat])
+- ListPanel: filter chips; rows plat + status dot + "x mnt lalu"
+
+### D3. Dispatcher
+- 3 column desktop:
+  kiri}: list order (chips filter), row: #ID, jam, rute, tgl total, status
+  tengah: detail + Assign area: dropdown driver/list (nama, plat, saldo — blok saldo negatif) → klik [Assign] → validasi timeline
+  kanan: jadwal driver mini (day grid) — bentrok bila overlap → hicks tutorial: alert card merah "Driver E 1234 bentrok dengan #GP-2 (14:30)"
+- Sukses: toast "Task #GP-2523 ditugaskan ke Anton (E 1234)", order pindah "assigned"
+
+### D4. Driver Management
+- Header: stats (aktif/locked) + search + [stambah]
+- Tabel: Nama | No HP | Plat | Saldo (tabular) | Status (chip) | Chat | Quick actions
+- Row action: [Top-Up] → modal +Rp input + "Konfirmasi setoran tunai" → [Konfirmasi] → count-up saldo + log & toast
+- Modul [Tambah Driver]: form (Nama, No HP, Plat, Password) → buat → toast + row baru
+- Locked row: background band merah subtil + aksi [Unlocked]
+- EMPTY state table, LOADING skeleton 6 rows
+
+### D5. Tarif Manager
+- 2 panelisek under tabs (Elf 19 / Elf 25): form grid inputs: Base Rate, Rate/km, rasio km/L, harga solar, Toggle estimasi tol (auto per gerbang), Fee % slider (1-15)
+- Kolom kan: live swatch contoh: 28,4 km → total biaya (update)
+- Tombol: [Simpan draf] & [Publish] out; validation inline; success toast "Tarif dipublikasikan"
+
+### D6. Ledger
+- Tabs: Semua / Mayar / Payout / Deposit
+- KPI: status cards: Omset total · Fee platform (3%) · Payout driver · Deposit aktif — semua count-up + badge delta
+- Tabel: Tanggal | Jenis (badge) | ID | Driver | Nominal | Status | aksi [detail] (detail drawer)
+- Filter: range tanggal, jenis, narisasi + [↕ Export CSV]
+- EMPTY: "Tidak ada transaksi di periode ini" + CTA; LOADING skeleton rows; pagination
+
+## PENTING — STATE & KONTEN UMUM
+1. Rupiah: "Rp" + titik ribuan, tabular-nums, bilangan besar papar besar; status negatif merah (mmin) 
+2. Semua tombol: label teks (ikon opsional), ripple (M3), min. mobile 48px (driver 56px)
+3. Loading = skeleton shimmer (bukan spinner saja); Empty = ilustrasi goMissing + CTA
+4. Bahasa lembut pasaran: "Yuk", "enggak ribet", "Driver langsung"
+5. Dark mode untuk 2 app mobile (dark auto default malam), admin web — LIGHT tetap, landing LIGHT
+6. Tombol SOS & "LIVE" pulse selalu animasi 1.2s — konsisten di semua layar
+7. Tampilkan status dalam teks + warna (bukan warna doang) — aksesibilitas
+
+=== END PROMPT ===
+```
+
+---
+
+# Cara Pakai di Google Stitch
+1. Buka stitch.withgoogle.com → paste prompt → gen
+2. Iterasi dengan voice/text: "ubah primary ke hijau lebih cerah", "buat driver kontras lebih besar
+3. Export zip → extract ke `design-references/` (folder sudah siap)
+
+---
+
+🔍 **Design Review — Konsistensi Check**
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Design System: ✅ 12 light + 12 dark, semua screen pakai token
+Screen Coverage: ✅ 19/19 di Bagian 3
+Component Good: ✅ 7 komponen, all multi-screen & ≥3 variants
+States: ✅ semua screen punya default/empty/loading/error/success
+Dark Mode: ✅ lengkap
+Stitch Prompt: ✅ detail per platform (A-D) + semua screen tercantum

@@ -1,0 +1,218 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GoElf - Pilih Titik</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#904848",
+                        "inverse-surface": "#2d312e",
+                        "surface-container-high": "#e6e9e4",
+                        "tertiary": "#733132",
+                        "surface-variant": "#e0e3df",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#bfc9c1",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001e2f",
+                        "secondary-container": "#b9dffd",
+                        "on-tertiary-fixed": "#3c070b",
+                        "tertiary-fixed": "#ffdad8",
+                        "secondary": "#3d627c",
+                        "on-surface-variant": "#3f4943",
+                        "inverse-primary": "#8bd6af",
+                        "outline": "#6f7a72",
+                        "background": "#f7faf5",
+                        "primary-fixed-dim": "#8bd6af",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#743233",
+                        "on-secondary-container": "#3e637d",
+                        "surface-bright": "#f7faf5",
+                        "on-background": "#181d1a",
+                        "surface-tint": "#1c6b4b",
+                        "surface-container-highest": "#e0e3df",
+                        "on-secondary-fixed-variant": "#244a64",
+                        "surface": "#f7faf5",
+                        "inverse-on-surface": "#eef2ed",
+                        "on-tertiary-container": "#ffcbc9",
+                        "on-primary-container": "#9be7bf",
+                        "surface-container": "#ecefea",
+                        "surface-container-low": "#f1f4ef",
+                        "primary": "#005135",
+                        "tertiary-fixed-dim": "#ffb3b1",
+                        "on-surface": "#181d1a",
+                        "on-primary-fixed-variant": "#005236",
+                        "error-container": "#ffdad6",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#002113",
+                        "surface-dim": "#d8dbd6",
+                        "primary-container": "#1b6a4a",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#a6f3ca",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#a6cbe9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "lg": "24px",
+                        "margin-desktop": "24px",
+                        "sm": "8px",
+                        "base": "8px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "caption": ["Inter"],
+                        "body": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "h1-mobile": ["Inter"],
+                        "h3": ["Inter"],
+                        "h1": ["Inter"],
+                        "h2": ["Inter"],
+                        "currency-display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "500" }],
+                        "h1-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "h3": ["18px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "h1": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "h2": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "currency-display": ["22px", { "lineHeight": "28px", "fontWeight": "800" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim fixed top-0 w-full flex justify-between items-center px-margin-mobile h-16 z-50 flat no shadows">
+<button class="scale-95 active:scale-90 transition-transform duration-150 p-2 rounded-full hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="font-h2 text-h2-mobile text-primary dark:text-primary-fixed-dim font-bold tracking-tight">
+            GoElf
+        </div>
+<button class="scale-95 active:scale-90 transition-transform duration-150 p-2 rounded-full hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-20 pb-24 px-margin-mobile max-w-md mx-auto w-full flex flex-col gap-lg">
+<!-- Stepper -->
+<div class="flex items-center justify-between px-md pt-sm">
+<div class="flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-lg font-bold">1</div>
+<span class="text-caption text-primary">Titik</span>
+</div>
+<div class="flex-grow h-0.5 bg-surface-variant mx-2"></div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-lg font-bold">2</div>
+<span class="text-caption text-on-surface-variant">Jadwal</span>
+</div>
+<div class="flex-grow h-0.5 bg-surface-variant mx-2"></div>
+<div class="flex flex-col items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-label-lg font-bold">3</div>
+<span class="text-caption text-on-surface-variant">Bayar</span>
+</div>
+</div>
+<h1 class="font-h1-mobile text-h1-mobile text-on-background mt-4 font-bold">Pilih Titik Jemput</h1>
+<!-- Location Inputs -->
+<div class="bg-surface-container-low rounded-xl p-md flex flex-col gap-md shadow-sm border border-surface-variant">
+<!-- Pickup -->
+<div class="relative">
+<label class="font-caption text-caption text-on-surface-variant block mb-1 ml-1">Lokasi Jemput</label>
+<div class="flex items-center bg-surface border border-outline-variant rounded-lg px-3 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-colors">
+<span class="material-symbols-outlined text-primary mr-2" data-weight="fill" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body text-body text-on-surface" placeholder="Pilih lokasi penjemputan" type="text" value="Stasiun Bandung">
+</div>
+</div>
+<div class="flex justify-center -my-2 relative z-10">
+<button class="bg-surface-variant rounded-full p-1 border-2 border-surface-container-low text-on-surface-variant hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">swap_vert</span>
+</button>
+</div>
+<!-- Destination -->
+<div class="relative">
+<label class="font-caption text-caption text-on-surface-variant block mb-1 ml-1">Lokasi Tujuan</label>
+<div class="flex items-center bg-surface border border-outline-variant rounded-lg px-3 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-colors">
+<span class="material-symbols-outlined text-secondary mr-2">flag</span>
+<input class="w-full bg-transparent border-none p-0 focus:ring-0 font-body text-body text-on-surface" placeholder="Pilih lokasi tujuan" type="text" value="">
+</div>
+</div>
+<button class="text-primary font-label-lg flex items-center justify-center gap-2 mt-2 py-2 hover:bg-primary-fixed/30 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+                Tambah Titik Antar (max 4)
+            </button>
+</div>
+<!-- Date & Time Selection -->
+<div class="bg-surface-container-low rounded-xl p-md shadow-sm border border-surface-variant flex flex-col gap-sm">
+<h3 class="font-h3 text-h3 text-on-background mb-1">Jadwal Keberangkatan</h3>
+<div class="flex gap-2 overflow-x-auto pb-2 -mx-md px-md snap-x hide-scrollbar" style="scrollbar-width: none; -ms-overflow-style: none;">
+<button class="snap-start flex-shrink-0 bg-primary-container text-on-primary border border-primary px-4 py-2 rounded-lg font-label-lg min-w-[100px] text-center">
+                    Hari Ini<br><span class="text-caption font-normal">24 Okt</span>
+</button>
+<button class="snap-start flex-shrink-0 bg-surface border border-outline-variant text-on-surface px-4 py-2 rounded-lg font-label-lg min-w-[100px] text-center">
+                    Besok<br><span class="text-caption font-normal">25 Okt</span>
+</button>
+<button class="snap-start flex-shrink-0 bg-surface border border-outline-variant text-on-surface px-4 py-2 rounded-lg font-label-lg min-w-[100px] text-center flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+                    Pilih
+                </button>
+</div>
+<div class="grid grid-cols-4 gap-2 mt-2">
+<button class="bg-surface border border-outline-variant text-on-surface py-2 rounded-lg font-label-lg text-center opacity-50 cursor-not-allowed">08:00</button>
+<button class="bg-primary-container text-on-primary border border-primary py-2 rounded-lg font-label-lg text-center">09:00</button>
+<button class="bg-surface border border-outline-variant text-on-surface py-2 rounded-lg font-label-lg text-center">10:00</button>
+<button class="bg-surface border border-outline-variant text-on-surface py-2 rounded-lg font-label-lg text-center">11:00</button>
+</div>
+</div>
+<!-- Map Preview -->
+<div class="rounded-xl overflow-hidden shadow-sm border border-surface-variant relative h-48 bg-surface-container">
+<div class="bg-cover bg-center w-full h-full" data-alt="A stylized digital map view showing a route line between two cities in Indonesia. The map uses a light mode aesthetic with subtle topographic features, soft green and blue hues typical of a modern corporate navigation app interface. The lighting is even and flat, focusing on clarity of the route data." style="background-image: url(&quot;https://maps.googleapis.com/maps/api/staticmap?center=-6.9175,107.6191&amp;zoom=13&amp;size=600x300&amp;maptype=roadmap&amp;path=color:0x0000ff|weight:5|-6.9147,107.6025|-6.9175,107.6191&amp;markers=color:red|label:D|-6.9175,107.6191&amp;key=YOUR_API_KEY&quot;);"></div>
+
+<div class="absolute bottom-3 right-3 bg-surface text-on-surface font-label-lg px-3 py-1 rounded-full shadow-sm border border-outline-variant flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-[16px] text-secondary">route</span>
+                28,4 km
+            </div>
+</div>
+</main>
+<!-- Bottom Action Area -->
+<div class="fixed bottom-0 w-full bg-surface-container border-t border-outline-variant p-md pb-safe z-50">
+<div class="max-w-md mx-auto">
+<button class="w-full bg-surface-variant text-on-surface-variant font-h3 text-h3 py-3 rounded-full shadow-sm opacity-60 cursor-not-allowed transition-all duration-200">
+                Lanjut
+            </button>
+</div>
+</div>
+
+
+
+
+</body></html>
