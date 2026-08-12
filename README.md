@@ -37,6 +37,7 @@ Lihat `.agents/PROGRESS.md` — implementasi: T-01 ✅, T-02 ✅, T-03 ✅, T-04
 
 | Tanggal | Task | Perubahan |
 |---------|------|-----------|
+| 2026-08-09 | T-06 | Backend API: `withApi` (format sukses/error + trace_id + error.code), `POST /api/quote` (Distance Matrix cache 24h `quote_cache` + fallback haversine×1.4 + retry 3×), `POST /api/bookings` (harga dihitung server dari tarif aktif), `POST /api/checkout` + webhook Mayar (HMAC verify + idempotent via `payments.mayar_ref` UNIQUE), admin: daftar/assign booking (validasi bentrok ±3 jam), create driver & topup (RPC), GET/PATCH tarif, ledger + export CSV, `GET /api/health` |
 | 2026-08-09 | T-05 | Landing page — penyelarasan ulang dengan `design-references`: logo resmi `public/images/goelf_logo.png`, nav h-20 + CTA `primary-container`, hero tombol APK outline `border-primary-container`, fitur ikon bulat + titik live pulse, steps dengan garis penghubung, CTA banner `primary-container` + tombol WA `#25D366`, kartu unduh (customer solid / driver outline), sosial ikon footer |
 | 2026-08-09 | T-01 | Setup monorepo + tooling lint/format web (`apps/web` ESLint flat + Prettier), README root |
 | 2026-08-09 | T-02 | Database: `supabase/migrations/0001_init.sql` + `seed.sql` — schema, RLS, RPC `settle_booking` & `topup_driver`; `db reset` idempotent |

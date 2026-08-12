@@ -56,6 +56,8 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 
 ---
 
+## T-03: Design System Flutter (M3)
+
 **Modul:** Design System · **Phase:** Foundation · **Screen:** N/A
 **Prioritas:** 🔴 High · **Status:** ✅ Done · **Effort:** S
 **File:** `apps/{customer,driver}/lib/core/theme/*.dart`, `lib/core/widgets/gf_widgets.dart`
@@ -118,23 +120,23 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 ## T-06: Backend API (quote · checkout · admin · response format)
 
 **Modul:** API · **Phase:** Core · **Screen:** 04,05,06,16,18,19 · **Related FR:** 05,06,08,09,17,18
-**Prioritas:** 🔴 High · **Status:** ⬜ Todo · **Effort:** L
-**File:** `apps/web/src/app/api/**/route.ts`, `src/lib/{api,quote,mayar,maps}.ts`
+**Prioritas:** 🔴 High · **Status:** ✅ Done · **Effort:** L
+**File:** `apps/web/src/app/api/**/route.ts`, `src/lib/{api,quote,mayar,maps,supabase}.ts`
 
 ### Dependensi
 - T-02 (DB), T-01
 
 ### Sub-task Checklist
-- [ ] `lib/api/withApi`: format sukses/error standar + error.code + trace_id
-- [ ] `POST /api/quote` — Distance Matrix server-side, cache 24h (quote_cache), fallback haversine×1.4, retry 3× backoff
-- [ ] `POST /api/bookings` — simpan booking; **hitung harga dari server** (tarif aktif), jangan trust client
-- [ ] `POST /api/checkout` — create transaksi Mayar (DP 30% / lunas); webhook handler (verify signature, idempotent)
-- [ ] Admin: assign booking (validasi bentrok), create/top-up driver, GET/PATCH tariff, ledger + export CSV
-- [ ] `GET /api/health`
+- [x] `lib/api/withApi`: format sukses/error standar + error.code + trace_id
+- [x] `POST /api/quote` — Distance Matrix server-side, cache 24h (quote_cache), fallback haversine×1.4, retry 3× backoff
+- [x] `POST /api/bookings` — simpan booking; **hitung harga dari server** (tarif aktif), jangan trust client
+- [x] `POST /api/checkout` — create transaksi Mayar (DP 30% / lunas); webhook handler (HMAC verify, idempotent via mayar_ref UNIQUE)
+- [x] Admin: assign booking (validasi bentrok ±3 jam), create/top-up driver (RPC), GET/PATCH tariff, ledger + export CSV
+- [x] `GET /api/health`
 
 ### Acceptance Criteria
-- [ ] Price dihitung server; webhook duplikat tidak double-post
-- [ ] Maps key tidak bocor ke client
+- [x] Price dihitung server (grand_total pin dari booking di webhook); duplikat webhook tidak double-post (update hanya status=pending)
+- [x] Maps key tidak bocor ke client (GOOGLE_MAPS_SERVER_KEY server-only)
 
 ---
 
@@ -415,7 +417,7 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 
 ## T-20: Admin — Drivers & Top-up [17]
 
-**Screen:** 17 · **Effort:** £? M · **Status:** Todo
+**Screen:** 17 · **Effort:** M · **Status:** ⬜ Todo
 **File:** `apps/web/src/app/admin/drivers/`
 
 ### Dependensi
@@ -437,7 +439,7 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 
 ## T-21: Tariff Manager [18]
 
-**Screen 18 · Effort S · **Status:** ⬜ Todo**
+**Screen:** 18 · **Effort:** S · **Prioritas:** 🟡 Mid · **Status:** ⬜ Todo
 **File:** `apps/web/src/app/admin/tariffs/`
 
 ### Dependensi
@@ -458,7 +460,7 @@ Estimasi: S <1 hari · M 1-3 hari · L 3-7 hari · XL 1-3 minggu
 
 ## T-22: Ledger [19]
 
-**Screen:** 19 · **Effort:** M · **Status:** Queued
+**Screen:** 19 · **Effort:** M · **Prioritas:** 🟡 Mid · **Status:** ⬜ Todo
 **File:** `apps/web/src/app/admin/ledger/`
 
 ### Dependensi
